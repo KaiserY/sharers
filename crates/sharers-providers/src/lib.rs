@@ -29,6 +29,7 @@ pub trait WireParser {
 #[derive(Debug, Clone)]
 pub struct ReqwestTransport {
     client: reqwest::Client,
+    max_attempts: usize,
 }
 
 /// Reqwest transport configuration.
@@ -36,17 +37,25 @@ pub struct ReqwestTransport {
 pub struct ReqwestTransportConfig {
     /// Force HTTP/1.1 for providers with fragile HTTP/2 behavior.
     pub http1_only: bool,
+    /// Number of transport attempts for transient upstream disconnects.
+    pub max_attempts: usize,
 }
 
 impl ReqwestTransportConfig {
     /// Default production configuration.
     pub const fn new() -> Self {
-        Self { http1_only: false }
+        Self {
+            http1_only: false,
+            max_attempts: 1,
+        }
     }
 
     /// Configuration used for providers with fragile HTTP/2 behavior.
     pub const fn http1_only() -> Self {
-        Self { http1_only: true }
+        Self {
+            http1_only: true,
+            max_attempts: 3,
+        }
     }
 }
 
@@ -59,35 +68,28 @@ impl Default for ReqwestTransportConfig {
 impl ReqwestTransport {
     /// Create a transport from a reqwest client.
     pub fn new(client: reqwest::Client) -> Self {
-        Self { client }
+        Self {
+            client,
+            max_attempts: 1,
+        }
     }
 
     /// Create a transport from configuration.
     pub fn from_config(config: ReqwestTransportConfig) -> Result<Self> {
         let mut builder = reqwest::Client::builder();
         if config.http1_only {
-            builder = builder.http1_only();
+            builder = builder.http1_only().pool_max_idle_per_host(0);
         }
         let client = builder
             .build()
             .map_err(|err| Error::new(ErrorKind::Transport, err.to_string()))?;
-        Ok(Self::new(client))
+        Ok(Self {
+            client,
+            max_attempts: config.max_attempts.max(1),
+        })
     }
-}
 
-impl Default for ReqwestTransport {
-    fn default() -> Self {
-        Self::new(reqwest::Client::new())
-    }
-}
-
-impl Transport for ReqwestTransport {
-    type Body = SourcePayload;
-
-    async fn send(&self, request: Request) -> Result<(ResponseMeta, Self::Body)>
-    where
-        Self: Sync,
-    {
+    async fn send_once(&self, request: Request) -> Result<(ResponseMeta, SourcePayload)> {
         let mut builder = match request.method {
             sharers_core::HttpMethod::Get => self.client.get(request.url),
             sharers_core::HttpMethod::Post => self.client.post(request.url),
@@ -128,6 +130,37 @@ impl Transport for ReqwestTransport {
     }
 }
 
+impl Default for ReqwestTransport {
+    fn default() -> Self {
+        Self::new(reqwest::Client::new())
+    }
+}
+
+impl Transport for ReqwestTransport {
+    type Body = SourcePayload;
+
+    async fn send(&self, request: Request) -> Result<(ResponseMeta, Self::Body)>
+    where
+        Self: Sync,
+    {
+        let mut last_error = None;
+        for _ in 0..self.max_attempts {
+            match self.send_once(request.clone()).await {
+                Ok(response) => return Ok(response),
+                Err(error) => last_error = Some(error),
+            }
+        }
+
+        match last_error {
+            Some(error) => Err(error),
+            None => Err(Error::new(
+                ErrorKind::Transport,
+                "request was not attempted",
+            )),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -137,5 +170,6 @@ mod tests {
         let config = ReqwestTransportConfig::http1_only();
 
         assert!(config.http1_only);
+        assert_eq!(config.max_attempts, 3);
     }
 }

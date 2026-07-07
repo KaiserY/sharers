@@ -63,6 +63,27 @@ impl Request {
         );
         self
     }
+
+    /// Add a request header.
+    pub fn with_header(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
+        self.headers.push((key.into(), value.into()));
+        self
+    }
+
+    /// Add several request headers.
+    pub fn with_header_pairs<I, K, V>(mut self, pairs: I) -> Self
+    where
+        I: IntoIterator<Item = (K, V)>,
+        K: Into<String>,
+        V: Into<String>,
+    {
+        self.headers.extend(
+            pairs
+                .into_iter()
+                .map(|(key, value)| (key.into(), value.into())),
+        );
+        self
+    }
 }
 
 /// Transport response metadata.
@@ -86,4 +107,36 @@ pub trait Transport {
     ) -> impl Future<Output = Result<(ResponseMeta, Self::Body)>> + Send
     where
         Self: Sync;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn request_builders_preserve_query_and_headers() -> Result<()> {
+        let url = Url::parse("https://example.test/api")
+            .map_err(|err| crate::Error::new(crate::ErrorKind::InvalidRequest, err.to_string()))?;
+        let request = Request::get(url)
+            .with_query("pn", "1")
+            .with_query_pairs([("pz", "100")])
+            .with_header("User-Agent", "sharers-test")
+            .with_header_pairs([("Accept", "application/json")]);
+
+        assert_eq!(
+            request.query,
+            vec![
+                ("pn".to_owned(), "1".to_owned()),
+                ("pz".to_owned(), "100".to_owned())
+            ]
+        );
+        assert_eq!(
+            request.headers,
+            vec![
+                ("User-Agent".to_owned(), "sharers-test".to_owned()),
+                ("Accept".to_owned(), "application/json".to_owned())
+            ]
+        );
+        Ok(())
+    }
 }

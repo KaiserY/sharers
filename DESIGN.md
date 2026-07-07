@@ -341,6 +341,19 @@ endpoints. The initial endpoints are:
 - `stock_sh_a_spot_em`, `stock_sz_a_spot_em`, and `stock_bj_a_spot_em`:
   Shanghai, Shenzhen, and Beijing A-share realtime spot quote subsets from the
   same `clist/get` source family.
+- `stock_cy_a_spot_em`, `stock_kc_a_spot_em`, and `stock_zh_b_spot_em`:
+  ChiNext, STAR Market, and B-share realtime spot quote subsets. They use the
+  same stock spot schema and parser with endpoint-specific Eastmoney `clist/get`
+  host and `fs` filters.
+- `stock_new_a_spot_em`: paginated newly listed A-share realtime spot quote
+  table from the same `clist/get` family. It has its own schema because AKShare
+  inserts `上市日期` into the stock quote output.
+- `stock_zh_a_st_em` and `stock_zh_a_stop_em`: paginated special A-share
+  realtime quote tables for risk-warning and delisted/legacy A-shares. They use
+  the same Eastmoney `clist/get` protocol but a narrower compatibility output.
+- `stock_zh_ab_comparison_em`: paginated A/B-share price comparison table from
+  Eastmoney `clist/get`, including paired A/B symbols, names, latest prices,
+  percent changes, and price ratio.
 - `stock_zh_index_spot_em`: paginated China index realtime spot quote table
   with established Chinese index-category parameters.
 - `fund_lof_spot_em`: paginated LOF realtime spot quote table from the same
@@ -352,6 +365,10 @@ endpoints. The initial endpoints are:
   table from Eastmoney `clist/get`.
 - `stock_board_concept_name_em`: paginated China A-share concept board summary
   table from the same board-list `clist/get` projection.
+- `stock_board_industry_cons_em` and `stock_board_concept_cons_em`: paginated
+  board constituent realtime quote tables for industry and concept boards.
+  They accept either an Eastmoney `BK` board code or an AKShare-style Chinese
+  board name.
 
 The stock and ETF endpoints share one canonical `eastmoney.kline.ohlcv.v1`
 logical schema: `date`, `symbol`, `open`, `close`, `high`, `low`, `volume`,
@@ -363,12 +380,31 @@ the high-performance Arrow result.
 `stock_zh_a_hist_min_em` uses `eastmoney.kline.minute_ohlcv.v1` with Arrow
 `Timestamp(Millisecond)` for `time`, plus OHLCV, percent change, price change,
 amplitude, and turnover columns in AKShare output order.
-The A-share spot quote endpoints share `eastmoney.stock.spot_quote.v1` with
+The stock spot quote endpoints share `eastmoney.stock.spot_quote.v1` with
 AKShare's spot quote columns: rank, code, name, latest price, change metrics,
 OHLC, valuation, market cap, and short-window percent-change fields. They
 validate the paginated table path and `clist/get` source-family support without
 mixing quote-specific logic into the K-line parser; individual endpoints differ
-only by Eastmoney `fs` filters and endpoint metadata.
+only by Eastmoney URL hosts, `fs` filters, and endpoint metadata. The parser
+matches AKShare's shared `fetch_paginated_data` behavior by sorting merged pages
+by percent change before deriving rank, even when the Eastmoney request's
+source sort field is code-oriented.
+`stock_new_a_spot_em` uses `eastmoney.stock.new_a.spot_quote.v1`, a stock spot
+projection with the same quote fields plus `listing_date` in AKShare output
+order. Keeping this schema separate avoids widening the common stock spot result
+for endpoints whose compatibility view does not contain listing dates.
+`stock_zh_a_st_em` and `stock_zh_a_stop_em` share
+`eastmoney.stock.special_a.spot_quote.v1`, a narrow 17-column stock quote
+projection that matches their compatibility output: rank, code, name, quote
+fields, volume/amount, OHLC, volume ratio, turnover, dynamic PE, and PB. These
+endpoints use the same borrowed `clist/get` decoder but sort by percent change
+before deriving rank, matching the source family's `fid=f3` paginated output.
+`stock_zh_ab_comparison_em` uses `eastmoney.stock.ab_comparison.v1`, a compact
+comparison schema with B-share code/name/price/change, A-share
+code/name/price/change, and price ratio. Its request keeps AKShare's `fltt=1`
+wire format, follows the same post-pagination percent-change ordering, and
+applies the source-required `/100` scaling while building Arrow columns, not in
+Polars or xtask.
 `stock_zh_index_spot_em` uses `eastmoney.index.spot_quote.v1`, a narrower
 schema with rank, code, name, latest price, change metrics, OHLC, volume,
 amount, amplitude, and volume ratio. It reuses the same `clist/get` scalar
@@ -391,6 +427,14 @@ name/code, latest price, change metrics, total market cap, turnover,
 rising/falling constituent counts, and leading-stock fields. They reuse the
 borrowed `clist/get` scalar decoder but keep board-specific column identity out
 of the stock quote schemas.
+`stock_board_industry_cons_em` and `stock_board_concept_cons_em` share
+`eastmoney.stock.board.constituent.v1`, a narrow constituent schema with rank,
+code, name, latest price, change metrics, volume/amount, OHLC, turnover,
+dynamic PE, and PB. Board-name input is resolved through the corresponding board
+name list before the constituent request; direct `BK` code input skips that
+lookup. This source-local request preparation does not change the provider
+parser hot path, which still materializes the final `clist/get` payload directly
+into Arrow builders.
 
 This is intentionally a source-family slice, not an endpoint-count exercise. It
 validates the important framework path first:
@@ -430,16 +474,24 @@ Current design decisions from this slice:
   by `lexical-core` with parse-only features. This keeps string-to-number parsing
   fast without pulling formatting, Polars, or output dependencies into the fetch
   path. `itoa`, `dtoa`, and `ryu` are output-formatting candidates only.
-- Some endpoints require a thin pre-Arrow ordering buffer to preserve interface
-  semantics. The spot quote endpoints collect all
-  `clist/get` pages, sorting rows by percent change, assigning rank, and then
-  materializing Arrow columns once. This exception is source-local and should
-  not leak into core or output adapters. Index spot categories preserve this
-  behavior except `沪深重要指数`, which keeps source wire
-  order and assigning rank directly. LOF spot uses the same percent-change
-  ordering but does not expose rank in its compatibility view. Board-name
-  endpoints use the same source-required percent-change ordering and expose the
-  derived rank column through their dedicated board schema.
+- Eastmoney `clist/get` request construction is data-driven through
+  `ClistRequestSpec`, including provider URL, `fs`, field list, sort field,
+  `fltt`, optional `ut`, and extra query pairs. This keeps source quirks such as
+  AB comparison `fltt=1` localized to endpoint definitions rather than
+  transport code.
+- Board constituent endpoints build dynamic `fs` filters only after resolving
+  the board code. The code path keeps dynamic allocation to the request string
+  and, for non-code symbols, the source-required board-name lookup; response
+  parsing still uses borrowed JSON cells and column builders.
+- Some endpoints require a thin pre-Arrow row buffer to preserve interface
+  semantics across pagination before materializing Arrow columns once. Most
+  AKShare-compatible `fetch_paginated_data` endpoints sort merged pages by
+  percent change (`f3`) and derive rank from that sorted output, even when the
+  Eastmoney request uses another `fid` such as `f12` or `f199`. The main-index
+  category `沪深重要指数` does not use that helper and preserves source wire
+  order. LOF and ETF spot use percent-change ordering but do not expose rank in
+  their compatibility views. This exception is source-local and must not leak
+  into core or output adapters.
 - `sharers-polars` owns the DataFrame compatibility boundary. It converts
   Arrow-backed `DataSet` values into Polars `DataFrame` values with canonical or
   alias column names selected from a source or output-view namespace. The first
@@ -452,9 +504,25 @@ Current design decisions from this slice:
   Python. The Sharers side is converted through `sharers-polars` using the
   AKShare output view before schema-driven row normalization and comparison. It
   does not save fixtures by default.
+- Live parity status on 2026-07-07: `stock_zh_index_daily_em` and
+  `fund_etf_hist_em` compared successfully in a no-proxy environment with equal
+  row counts and `status: ok`. Several Eastmoney stock/clist paths could not be
+  validated from this environment: `stock_zh_a_hist` failed on the AKShare side
+  with `RemoteDisconnected`; `stock_zh_a_spot_em`, `stock_zh_a_st_em`,
+  `stock_zh_a_stop_em`, `fund_lof_spot_em`, and `stock_zh_a_hist_min_em` failed
+  before comparison because Eastmoney closed the connection during direct
+  access. Default proxy environment also failed for AKShare with `ProxyError`.
+  These failures are recorded as environment/upstream access blockers rather
+  than schema/parser mismatches.
 - Reqwest transport config is explicit and currently only carries provider-level
-  protocol choices such as forcing HTTP/1 for fragile upstreams. Local network
-  environment handling stays outside the library and `xtask`.
+  protocol choices such as forcing HTTP/1, disabling idle connection reuse, and
+  allowing a small fixed retry budget for fragile upstream disconnects. Local
+  network environment handling stays outside the library and `xtask`.
+- `curl-impersonate` and `wreq` are reserved as diagnostic or optional future
+  transports, not default dependencies. The initial `wreq` probe was blocked by
+  its BoringSSL/CMake build requirement, and `wreq-util` also brings a GPL-3.0
+  license, so the current library stays on plain request construction and keeps
+  impersonation out of the core/provider hot path.
 - `ColumnSpec` carries aliases and unit metadata. Aliases are namespaced as real
   upstream source aliases, such as Eastmoney `f51`-style wire field ids, or
   output-view aliases, such as AKShare Chinese labels used for parity and
@@ -463,11 +531,12 @@ Current design decisions from this slice:
   wire field ids.
   The index daily schema records only Eastmoney wire aliases because AKShare's
   `stock_zh_index_daily_em` output already uses canonical English column names.
-  The stock, index, fund spot quote, and board-name schemas record AKShare-view
-  Chinese labels and Eastmoney `f2`/`f3` style wire field ids. Stock and index
-  spot schemas expose a derived `rank` column mapped to the AKShare-view `序号`;
-  board name schemas expose a derived `rank` mapped to `排名`; LOF and ETF spot
-  keep AKShare's no-rank output shape in that view.
+  The stock, new-stock, AB comparison, index, fund spot quote, board-name, and
+  board-constituent schemas record AKShare-view Chinese labels and Eastmoney
+  `f2`/`f3` style wire field ids. Stock, new-stock, AB comparison, index spot,
+  and board-constituent schemas expose a derived `rank` column mapped to the
+  AKShare-view `序号`; board name schemas expose a derived `rank` mapped to
+  `排名`; LOF and ETF spot keep AKShare's no-rank output shape in that view.
   `sharers-arrow` copies this metadata into Arrow fields for inspection by
   output adapters.
 - Parser tests use byte fixtures and do not require live HTTP.
@@ -492,8 +561,8 @@ Known follow-up work before broad endpoint expansion:
 - Add fixture transport and request assertions for live endpoint tests without
   network dependency.
 - Continue separating `clist/get` source-family projections into narrow schemas:
-  board constituents, AH comparison, and fund ranking should validate new shapes
-  without weakening the Arrow-first provider path.
+  AH comparison and fund ranking should validate new shapes without weakening
+  the Arrow-first provider path.
 
 ## Core Layer
 
@@ -1009,7 +1078,9 @@ Implementation dependencies:
 
 ## Provider Layer
 
-Transport should start with `tokio` plus `reqwest` using rustls. The provider
+Transport should start with `tokio` plus `reqwest`; the TLS backend is a
+provider feature/compatibility choice, with rustls preferred by default and
+native TLS available when an upstream's TLS behavior requires it. The provider
 layer owns:
 
 - user agent, timeout, retry, and redirect configuration;
@@ -1189,9 +1260,9 @@ Core rule:
 - `tokio`: async runtime integration with minimal feature selection for library
   usage. Avoid `tokio/full` in library crates.
 - `reqwest`: HTTP client with `default-features = false`, `json`, `query`,
-  and rustls-based TLS for the selected reqwest version; add `gzip`, `brotli`,
-  `deflate`, `cookies`, `socks`, or async DNS only behind provider/features
-  that need them.
+  and an explicit TLS backend for the selected reqwest version; add `gzip`,
+  `brotli`, `deflate`, `cookies`, `socks`, or async DNS only behind
+  provider/features that need them.
 - `bytes`: cheap response-body ownership and slicing for parsers. `reqwest`
   already exposes response bodies as `Bytes`; Sharers should prefer
   `response.bytes().await?` as the transport boundary, keep the raw body for

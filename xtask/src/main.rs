@@ -12,9 +12,10 @@ use sharers_polars::polars::prelude::{AnyValue, DataFrame};
 use sharers_polars::{DataSetPolarsExt, PolarsExportOptions};
 use sharers_providers::eastmoney::{
     Adjust, FundEtfHist, FundEtfSpotEm, FundLofSpotEm, IndexSpotCategory, MinutePeriod, Period,
-    StockBjASpotEm, StockBoardConceptNameEm, StockBoardIndustryNameEm, StockShASpotEm,
-    StockSzASpotEm, StockZhAHist, StockZhAHistMinEm, StockZhASpotEm, StockZhIndexDailyEm,
-    StockZhIndexSpotEm,
+    StockBjASpotEm, StockBoardConceptConsEm, StockBoardConceptNameEm, StockBoardIndustryConsEm,
+    StockBoardIndustryNameEm, StockCyASpotEm, StockKcASpotEm, StockNewASpotEm, StockShASpotEm,
+    StockSzASpotEm, StockZhAHist, StockZhAHistMinEm, StockZhASpotEm, StockZhAStEm, StockZhAStopEm,
+    StockZhAbComparisonEm, StockZhBSpotEm, StockZhIndexDailyEm, StockZhIndexSpotEm,
 };
 use sharers_providers::{ReqwestTransport, ReqwestTransportConfig};
 
@@ -155,6 +156,76 @@ async fn compare(args: Vec<String>) -> Result<()> {
                 None,
             )?
         }
+        EndpointKind::StockCyASpotEm => {
+            let endpoint = StockCyASpotEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockKcASpotEm => {
+            let endpoint = StockKcASpotEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockZhBSpotEm => {
+            let endpoint = StockZhBSpotEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockNewASpotEm => {
+            let endpoint = StockNewASpotEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockZhAStEm => {
+            let endpoint = StockZhAStEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockZhAStopEm => {
+            let endpoint = StockZhAStopEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockZhAbComparisonEm => {
+            let endpoint = StockZhAbComparisonEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
         EndpointKind::StockZhIndexSpotEm => {
             let category = IndexSpotCategory::from_akshare_symbol(&options.symbol)
                 .map_err(|err| Error::new(format!("invalid --symbol: {err}")))?;
@@ -199,6 +270,26 @@ async fn compare(args: Vec<String>) -> Result<()> {
         }
         EndpointKind::StockBoardConceptNameEm => {
             let endpoint = StockBoardConceptNameEm::new();
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockBoardIndustryConsEm => {
+            let endpoint = StockBoardIndustryConsEm::new(options.symbol.clone());
+            dataset_to_rows(
+                endpoint.fetch(&transport).await.map_err(|err| {
+                    Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
+                })?,
+                options.endpoint.schema(),
+                None,
+            )?
+        }
+        EndpointKind::StockBoardConceptConsEm => {
+            let endpoint = StockBoardConceptConsEm::new(options.symbol.clone());
             dataset_to_rows(
                 endpoint.fetch(&transport).await.map_err(|err| {
                     Error::new(format!("sharers {} failed: {err}", options.endpoint.name()))
@@ -290,11 +381,20 @@ enum EndpointKind {
     StockShASpotEm,
     StockSzASpotEm,
     StockBjASpotEm,
+    StockCyASpotEm,
+    StockKcASpotEm,
+    StockZhBSpotEm,
+    StockNewASpotEm,
+    StockZhAStEm,
+    StockZhAStopEm,
+    StockZhAbComparisonEm,
     StockZhIndexSpotEm,
     FundLofSpotEm,
     FundEtfSpotEm,
     StockBoardIndustryNameEm,
     StockBoardConceptNameEm,
+    StockBoardIndustryConsEm,
+    StockBoardConceptConsEm,
 }
 
 impl EndpointKind {
@@ -308,11 +408,20 @@ impl EndpointKind {
             Self::StockShASpotEm => "stock_sh_a_spot_em",
             Self::StockSzASpotEm => "stock_sz_a_spot_em",
             Self::StockBjASpotEm => "stock_bj_a_spot_em",
+            Self::StockCyASpotEm => "stock_cy_a_spot_em",
+            Self::StockKcASpotEm => "stock_kc_a_spot_em",
+            Self::StockZhBSpotEm => "stock_zh_b_spot_em",
+            Self::StockNewASpotEm => "stock_new_a_spot_em",
+            Self::StockZhAStEm => "stock_zh_a_st_em",
+            Self::StockZhAStopEm => "stock_zh_a_stop_em",
+            Self::StockZhAbComparisonEm => "stock_zh_ab_comparison_em",
             Self::StockZhIndexSpotEm => "stock_zh_index_spot_em",
             Self::FundLofSpotEm => "fund_lof_spot_em",
             Self::FundEtfSpotEm => "fund_etf_spot_em",
             Self::StockBoardIndustryNameEm => "stock_board_industry_name_em",
             Self::StockBoardConceptNameEm => "stock_board_concept_name_em",
+            Self::StockBoardIndustryConsEm => "stock_board_industry_cons_em",
+            Self::StockBoardConceptConsEm => "stock_board_concept_cons_em",
         }
     }
 
@@ -326,11 +435,20 @@ impl EndpointKind {
             Self::StockShASpotEm => StockShASpotEm::schema(),
             Self::StockSzASpotEm => StockSzASpotEm::schema(),
             Self::StockBjASpotEm => StockBjASpotEm::schema(),
+            Self::StockCyASpotEm => StockCyASpotEm::schema(),
+            Self::StockKcASpotEm => StockKcASpotEm::schema(),
+            Self::StockZhBSpotEm => StockZhBSpotEm::schema(),
+            Self::StockNewASpotEm => StockNewASpotEm::schema(),
+            Self::StockZhAStEm => StockZhAStEm::schema(),
+            Self::StockZhAStopEm => StockZhAStopEm::schema(),
+            Self::StockZhAbComparisonEm => StockZhAbComparisonEm::schema(),
             Self::StockZhIndexSpotEm => StockZhIndexSpotEm::schema(),
             Self::FundLofSpotEm => FundLofSpotEm::schema(),
             Self::FundEtfSpotEm => FundEtfSpotEm::schema(),
             Self::StockBoardIndustryNameEm => StockBoardIndustryNameEm::schema(),
             Self::StockBoardConceptNameEm => StockBoardConceptNameEm::schema(),
+            Self::StockBoardIndustryConsEm => StockBoardIndustryConsEm::schema(),
+            Self::StockBoardConceptConsEm => StockBoardConceptConsEm::schema(),
         }
     }
 }
@@ -348,11 +466,20 @@ impl std::str::FromStr for EndpointKind {
             "stock_sh_a_spot_em" => Ok(Self::StockShASpotEm),
             "stock_sz_a_spot_em" => Ok(Self::StockSzASpotEm),
             "stock_bj_a_spot_em" => Ok(Self::StockBjASpotEm),
+            "stock_cy_a_spot_em" => Ok(Self::StockCyASpotEm),
+            "stock_kc_a_spot_em" => Ok(Self::StockKcASpotEm),
+            "stock_zh_b_spot_em" => Ok(Self::StockZhBSpotEm),
+            "stock_new_a_spot_em" => Ok(Self::StockNewASpotEm),
+            "stock_zh_a_st_em" => Ok(Self::StockZhAStEm),
+            "stock_zh_a_stop_em" => Ok(Self::StockZhAStopEm),
+            "stock_zh_ab_comparison_em" => Ok(Self::StockZhAbComparisonEm),
             "stock_zh_index_spot_em" => Ok(Self::StockZhIndexSpotEm),
             "fund_lof_spot_em" => Ok(Self::FundLofSpotEm),
             "fund_etf_spot_em" => Ok(Self::FundEtfSpotEm),
             "stock_board_industry_name_em" => Ok(Self::StockBoardIndustryNameEm),
             "stock_board_concept_name_em" => Ok(Self::StockBoardConceptNameEm),
+            "stock_board_industry_cons_em" => Ok(Self::StockBoardIndustryConsEm),
+            "stock_board_concept_cons_em" => Ok(Self::StockBoardConceptConsEm),
             _ => Err(Error::new(format!("unsupported endpoint: {value}"))),
         }
     }
@@ -492,6 +619,20 @@ elif args.endpoint == "stock_sz_a_spot_em":
     df = ak.stock_sz_a_spot_em()
 elif args.endpoint == "stock_bj_a_spot_em":
     df = ak.stock_bj_a_spot_em()
+elif args.endpoint == "stock_cy_a_spot_em":
+    df = ak.stock_cy_a_spot_em()
+elif args.endpoint == "stock_kc_a_spot_em":
+    df = ak.stock_kc_a_spot_em()
+elif args.endpoint == "stock_zh_b_spot_em":
+    df = ak.stock_zh_b_spot_em()
+elif args.endpoint == "stock_new_a_spot_em":
+    df = ak.stock_new_a_spot_em()
+elif args.endpoint == "stock_zh_a_st_em":
+    df = ak.stock_zh_a_st_em()
+elif args.endpoint == "stock_zh_a_stop_em":
+    df = ak.stock_zh_a_stop_em()
+elif args.endpoint == "stock_zh_ab_comparison_em":
+    df = ak.stock_zh_ab_comparison_em()
 elif args.endpoint == "stock_zh_index_spot_em":
     df = ak.stock_zh_index_spot_em(symbol=args.symbol)
 elif args.endpoint == "fund_lof_spot_em":
@@ -502,6 +643,10 @@ elif args.endpoint == "stock_board_industry_name_em":
     df = ak.stock_board_industry_name_em()
 elif args.endpoint == "stock_board_concept_name_em":
     df = ak.stock_board_concept_name_em()
+elif args.endpoint == "stock_board_industry_cons_em":
+    df = ak.stock_board_industry_cons_em(symbol=args.symbol)
+elif args.endpoint == "stock_board_concept_cons_em":
+    df = ak.stock_board_concept_cons_em(symbol=args.symbol)
 else:
     raise SystemExit(f"unsupported endpoint: {args.endpoint}")
 
@@ -777,11 +922,20 @@ const fn default_symbol(endpoint: EndpointKind) -> &'static str {
         | EndpointKind::StockShASpotEm
         | EndpointKind::StockSzASpotEm
         | EndpointKind::StockBjASpotEm
+        | EndpointKind::StockCyASpotEm
+        | EndpointKind::StockKcASpotEm
+        | EndpointKind::StockZhBSpotEm
+        | EndpointKind::StockNewASpotEm
+        | EndpointKind::StockZhAStEm
+        | EndpointKind::StockZhAStopEm
+        | EndpointKind::StockZhAbComparisonEm
         | EndpointKind::FundEtfSpotEm
         | EndpointKind::StockBoardIndustryNameEm
         | EndpointKind::StockBoardConceptNameEm => "",
         EndpointKind::StockZhIndexSpotEm => "上证系列指数",
         EndpointKind::FundLofSpotEm => "",
+        EndpointKind::StockBoardIndustryConsEm => "互联网服务",
+        EndpointKind::StockBoardConceptConsEm => "BK0655",
     }
 }
 
@@ -792,11 +946,20 @@ const fn default_start(endpoint: EndpointKind) -> &'static str {
         | EndpointKind::StockShASpotEm
         | EndpointKind::StockSzASpotEm
         | EndpointKind::StockBjASpotEm
+        | EndpointKind::StockCyASpotEm
+        | EndpointKind::StockKcASpotEm
+        | EndpointKind::StockZhBSpotEm
+        | EndpointKind::StockNewASpotEm
+        | EndpointKind::StockZhAStEm
+        | EndpointKind::StockZhAStopEm
+        | EndpointKind::StockZhAbComparisonEm
         | EndpointKind::StockZhIndexSpotEm
         | EndpointKind::FundLofSpotEm
         | EndpointKind::FundEtfSpotEm
         | EndpointKind::StockBoardIndustryNameEm
-        | EndpointKind::StockBoardConceptNameEm => "",
+        | EndpointKind::StockBoardConceptNameEm
+        | EndpointKind::StockBoardIndustryConsEm
+        | EndpointKind::StockBoardConceptConsEm => "",
         _ => "20240101",
     }
 }
@@ -808,11 +971,19 @@ const fn default_end(endpoint: EndpointKind) -> &'static str {
         | EndpointKind::StockShASpotEm
         | EndpointKind::StockSzASpotEm
         | EndpointKind::StockBjASpotEm
+        | EndpointKind::StockCyASpotEm
+        | EndpointKind::StockKcASpotEm
+        | EndpointKind::StockZhBSpotEm
+        | EndpointKind::StockNewASpotEm
+        | EndpointKind::StockZhAStEm
+        | EndpointKind::StockZhAStopEm
         | EndpointKind::StockZhIndexSpotEm
         | EndpointKind::FundLofSpotEm
         | EndpointKind::FundEtfSpotEm
         | EndpointKind::StockBoardIndustryNameEm
-        | EndpointKind::StockBoardConceptNameEm => "",
+        | EndpointKind::StockBoardConceptNameEm
+        | EndpointKind::StockBoardIndustryConsEm
+        | EndpointKind::StockBoardConceptConsEm => "",
         _ => "20240131",
     }
 }
@@ -824,6 +995,13 @@ const fn default_period(endpoint: EndpointKind) -> &'static str {
         | EndpointKind::StockShASpotEm
         | EndpointKind::StockSzASpotEm
         | EndpointKind::StockBjASpotEm
+        | EndpointKind::StockCyASpotEm
+        | EndpointKind::StockKcASpotEm
+        | EndpointKind::StockZhBSpotEm
+        | EndpointKind::StockNewASpotEm
+        | EndpointKind::StockZhAStEm
+        | EndpointKind::StockZhAStopEm
+        | EndpointKind::StockZhAbComparisonEm
         | EndpointKind::StockZhIndexSpotEm
         | EndpointKind::FundLofSpotEm
         | EndpointKind::FundEtfSpotEm
@@ -850,11 +1028,20 @@ endpoints:
   stock_sh_a_spot_em
   stock_sz_a_spot_em
   stock_bj_a_spot_em
+  stock_cy_a_spot_em
+  stock_kc_a_spot_em
+  stock_zh_b_spot_em
+  stock_new_a_spot_em
+  stock_zh_a_st_em
+  stock_zh_a_stop_em
+  stock_zh_ab_comparison_em
   stock_zh_index_spot_em
   fund_lof_spot_em
   fund_etf_spot_em
   stock_board_industry_name_em
   stock_board_concept_name_em
+  stock_board_industry_cons_em
+  stock_board_concept_cons_em
 
 run `cargo run -p xtask -- compare --help` for compare options."
     );

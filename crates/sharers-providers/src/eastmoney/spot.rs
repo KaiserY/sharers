@@ -32,21 +32,42 @@ const FUND_LOF_CLIST_URL: &str = "https://88.push2.eastmoney.com/api/qt/clist/ge
 const FUND_ETF_CLIST_URL: &str = "https://push2delay.eastmoney.com/api/qt/clist/get";
 const BOARD_INDUSTRY_CLIST_URL: &str = "https://17.push2.eastmoney.com/api/qt/clist/get";
 const BOARD_CONCEPT_CLIST_URL: &str = "https://79.push2.eastmoney.com/api/qt/clist/get";
+const BOARD_CONS_CLIST_URL: &str = "https://29.push2.eastmoney.com/api/qt/clist/get";
+const STOCK_SPECIAL_A_CLIST_URL: &str = "https://40.push2.eastmoney.com/api/qt/clist/get";
+const STOCK_CY_KC_CLIST_URL: &str = "https://7.push2.eastmoney.com/api/qt/clist/get";
+const STOCK_B_CLIST_URL: &str = "https://28.push2.eastmoney.com/api/qt/clist/get";
+const STOCK_AB_COMPARISON_CLIST_URL: &str = "https://push2.eastmoney.com/api/qt/clist/get";
 const EASTMONEY_CLIST_UT: &str = "bd1d9ddb04089700cf9c27f6f7426281";
+const EASTMONEY_ACCEPT: &str = "application/json, text/plain, */*";
+const EASTMONEY_ACCEPT_LANGUAGE: &str = "zh-CN,zh;q=0.9";
+const EASTMONEY_REFERER: &str = "https://data.eastmoney.com/";
+const EASTMONEY_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36";
 const AKSHARE_VIEW: ViewId = ViewId::new("akshare");
 const STOCK_ZH_A_SPOT_FS: &str = "m:0 t:6,m:0 t:80,m:1 t:2,m:1 t:23,m:0 t:81 s:2048";
 const STOCK_SH_A_SPOT_FS: &str = "m:1 t:2,m:1 t:23";
 const STOCK_SZ_A_SPOT_FS: &str = "m:0 t:6,m:0 t:80";
 const STOCK_BJ_A_SPOT_FS: &str = "m:0 t:81 s:2048";
+const STOCK_CY_A_SPOT_FS: &str = "m:0 t:80";
+const STOCK_KC_A_SPOT_FS: &str = "m:1 t:23";
+const STOCK_ZH_B_SPOT_FS: &str = "m:0 t:7,m:1 t:3";
+const STOCK_NEW_A_SPOT_FS: &str = "m:0 f:8,m:1 f:8";
+const STOCK_AB_COMPARISON_FS: &str = "m:1+b:BK0498,m:0+b:BK0498";
 const STOCK_SPOT_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f22,f11,f62,f128,f136,f115,f152";
+const STOCK_NEW_A_SPOT_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f26,f22,f11,f62,f128,f136,f115,f152";
+const STOCK_AB_COMPARISON_FIELDS: &str =
+    "f201,f202,f203,f196,f200,f197,f152,f12,f13,f14,f1,f2,f4,f3,f199";
 const INDEX_SPOT_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f26,f22,f33,f11,f62,f128,f136,f115,f152";
 const FUND_LOF_SPOT_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f22,f11,f62,f128,f136,f115,f152";
 const FUND_LOF_SPOT_FS: &str = "b:MK0404,b:MK0405,b:MK0406,b:MK0407";
 const FUND_ETF_SPOT_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f22,f11,f30,f31,f32,f33,f34,f35,f38,f62,f63,f64,f65,f66,f69,f72,f75,f78,f81,f84,f87,f115,f124,f128,f136,f152,f184,f297,f402,f441";
 const FUND_ETF_SPOT_FS: &str = "b:MK0021,b:MK0022,b:MK0023,b:MK0024,b:MK0827";
 const BOARD_NAME_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f26,f22,f33,f11,f62,f128,f136,f115,f152,f124,f107,f104,f105,f140,f141,f207,f208,f209,f222";
+const BOARD_CONS_FIELDS: &str = "f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f22,f11,f62,f128,f136,f115,f152,f45";
+const STOCK_SPECIAL_A_FIELDS: &str = "f2,f3,f4,f5,f6,f7,f8,f9,f10,f12,f13,f14,f15,f16,f17,f18,f20,f21,f23,f24,f25,f22,f11,f62,f128,f136,f115,f152";
 const BOARD_INDUSTRY_FS: &str = "m:90 t:2 f:!50";
 const BOARD_CONCEPT_FS: &str = "m:90 t:3 f:!50";
+const STOCK_ZH_A_ST_FS: &str = "m:0 f:4,m:1 f:4";
+const STOCK_ZH_A_STOP_FS: &str = "m:0 s:3";
 const MAIN_INDEX_SPOT_FS: &str = "b:MK0010";
 const SH_INDEX_SPOT_FS: &str = "m:1+t:1";
 const SZ_INDEX_SPOT_FS: &str = "m:0 t:5";
@@ -160,6 +181,46 @@ const PCT_CHANGE_60D_ALIASES: &[ColumnAlias] = &[
 const YTD_PCT_CHANGE_ALIASES: &[ColumnAlias] = &[
     ColumnAlias::view(AKSHARE_VIEW, "年初至今涨跌幅"),
     ColumnAlias::source(ProviderId::Eastmoney, "f25"),
+];
+const LISTING_DATE_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "上市日期"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f26"),
+];
+const A_SYMBOL_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "A股代码"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f12"),
+];
+const A_NAME_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "A股名称"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f14"),
+];
+const B_SYMBOL_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "B股代码"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f201"),
+];
+const B_NAME_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "B股名称"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f203"),
+];
+const A_LATEST_PRICE_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "最新价A"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f196"),
+];
+const A_PCT_CHANGE_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "涨跌幅A"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f197"),
+];
+const B_LATEST_PRICE_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "最新价B"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f2"),
+];
+const B_PCT_CHANGE_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "涨跌幅B"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f3"),
+];
+const PRICE_RATIO_ALIASES: &[ColumnAlias] = &[
+    ColumnAlias::view(AKSHARE_VIEW, "比价"),
+    ColumnAlias::source(ProviderId::Eastmoney, "f199"),
 ];
 const IOPV_ALIASES: &[ColumnAlias] = &[
     ColumnAlias::view(AKSHARE_VIEW, "IOPV实时估值"),
@@ -514,12 +575,574 @@ fn stock_spot_arrow_schema() -> SchemaRef {
     Arc::clone(STOCK_SPOT_ARROW_SCHEMA.get_or_init(|| schema_to_arrow(&STOCK_SPOT_SCHEMA)))
 }
 
+const STOCK_SPECIAL_A_SPOT_COLUMNS: &[ColumnSpec] = &[
+    ColumnSpec {
+        id: "rank",
+        name: "rank",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-rank-label"),
+        description_key: None,
+        aliases: RANK_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "symbol",
+        name: "symbol",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-symbol-label"),
+        description_key: None,
+        aliases: SYMBOL_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "name",
+        name: "name",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-name-label"),
+        description_key: None,
+        aliases: NAME_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "latest_price",
+        name: "latest_price",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-latest-price-label"),
+        description_key: None,
+        aliases: LATEST_PRICE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pct_change",
+        name: "pct_change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pct-change-label"),
+        description_key: None,
+        aliases: PCT_CHANGE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "change",
+        name: "change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-change-label"),
+        description_key: None,
+        aliases: CHANGE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "volume",
+        name: "volume",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-volume-label"),
+        description_key: None,
+        aliases: VOLUME_ALIASES,
+        unit: Some(UNIT_SHARES),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "amount",
+        name: "amount",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-amount-label"),
+        description_key: None,
+        aliases: AMOUNT_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "amplitude",
+        name: "amplitude",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-amplitude-label"),
+        description_key: None,
+        aliases: AMPLITUDE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "high",
+        name: "high",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-high-label"),
+        description_key: None,
+        aliases: HIGH_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "low",
+        name: "low",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-low-label"),
+        description_key: None,
+        aliases: LOW_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "open",
+        name: "open",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-open-label"),
+        description_key: None,
+        aliases: OPEN_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "previous_close",
+        name: "previous_close",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-previous-close-label"),
+        description_key: None,
+        aliases: PREVIOUS_CLOSE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "volume_ratio",
+        name: "volume_ratio",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-volume-ratio-label"),
+        description_key: None,
+        aliases: VOLUME_RATIO_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "turnover",
+        name: "turnover",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-turnover-label"),
+        description_key: None,
+        aliases: TURNOVER_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pe_ttm",
+        name: "pe_ttm",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pe-ttm-label"),
+        description_key: None,
+        aliases: PE_TTM_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pb",
+        name: "pb",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pb-label"),
+        description_key: None,
+        aliases: PB_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+];
+
+static STOCK_SPECIAL_A_SPOT_SCHEMA: SchemaSpec = SchemaSpec {
+    id: "eastmoney.stock.special_a.spot_quote.v1",
+    version: 1,
+    columns: STOCK_SPECIAL_A_SPOT_COLUMNS,
+};
+static STOCK_SPECIAL_A_SPOT_ARROW_SCHEMA: OnceLock<SchemaRef> = OnceLock::new();
+
+fn stock_special_a_spot_arrow_schema() -> SchemaRef {
+    Arc::clone(
+        STOCK_SPECIAL_A_SPOT_ARROW_SCHEMA
+            .get_or_init(|| schema_to_arrow(&STOCK_SPECIAL_A_SPOT_SCHEMA)),
+    )
+}
+
+const STOCK_NEW_A_SPOT_COLUMNS: &[ColumnSpec] = &[
+    ColumnSpec {
+        id: "rank",
+        name: "rank",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-rank-label"),
+        description_key: None,
+        aliases: RANK_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "symbol",
+        name: "symbol",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-symbol-label"),
+        description_key: None,
+        aliases: SYMBOL_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "name",
+        name: "name",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-name-label"),
+        description_key: None,
+        aliases: NAME_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "latest_price",
+        name: "latest_price",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-latest-price-label"),
+        description_key: None,
+        aliases: LATEST_PRICE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pct_change",
+        name: "pct_change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pct-change-label"),
+        description_key: None,
+        aliases: PCT_CHANGE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "change",
+        name: "change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-change-label"),
+        description_key: None,
+        aliases: CHANGE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "volume",
+        name: "volume",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-volume-label"),
+        description_key: None,
+        aliases: VOLUME_ALIASES,
+        unit: Some(UNIT_SHARES),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "amount",
+        name: "amount",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-amount-label"),
+        description_key: None,
+        aliases: AMOUNT_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "amplitude",
+        name: "amplitude",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-amplitude-label"),
+        description_key: None,
+        aliases: AMPLITUDE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "high",
+        name: "high",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-high-label"),
+        description_key: None,
+        aliases: HIGH_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "low",
+        name: "low",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-low-label"),
+        description_key: None,
+        aliases: LOW_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "open",
+        name: "open",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-open-label"),
+        description_key: None,
+        aliases: OPEN_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "previous_close",
+        name: "previous_close",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-previous-close-label"),
+        description_key: None,
+        aliases: PREVIOUS_CLOSE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "volume_ratio",
+        name: "volume_ratio",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-volume-ratio-label"),
+        description_key: None,
+        aliases: VOLUME_RATIO_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "turnover",
+        name: "turnover",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-turnover-label"),
+        description_key: None,
+        aliases: TURNOVER_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pe_ttm",
+        name: "pe_ttm",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pe-ttm-label"),
+        description_key: None,
+        aliases: PE_TTM_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pb",
+        name: "pb",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pb-label"),
+        description_key: None,
+        aliases: PB_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "listing_date",
+        name: "listing_date",
+        dtype: DataTypeSpec::Date,
+        label_key: TextKey::new("column-listing-date-label"),
+        description_key: None,
+        aliases: LISTING_DATE_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "total_market_cap",
+        name: "total_market_cap",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-total-market-cap-label"),
+        description_key: None,
+        aliases: TOTAL_MARKET_CAP_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "free_float_market_cap",
+        name: "free_float_market_cap",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-free-float-market-cap-label"),
+        description_key: None,
+        aliases: FREE_FLOAT_MARKET_CAP_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "speed",
+        name: "speed",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-speed-label"),
+        description_key: None,
+        aliases: SPEED_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pct_change_5m",
+        name: "pct_change_5m",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pct-change-5m-label"),
+        description_key: None,
+        aliases: PCT_CHANGE_5M_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pct_change_60d",
+        name: "pct_change_60d",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pct-change-60d-label"),
+        description_key: None,
+        aliases: PCT_CHANGE_60D_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "ytd_pct_change",
+        name: "ytd_pct_change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-ytd-pct-change-label"),
+        description_key: None,
+        aliases: YTD_PCT_CHANGE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+];
+
+static STOCK_NEW_A_SPOT_SCHEMA: SchemaSpec = SchemaSpec {
+    id: "eastmoney.stock.new_a.spot_quote.v1",
+    version: 1,
+    columns: STOCK_NEW_A_SPOT_COLUMNS,
+};
+static STOCK_NEW_A_SPOT_ARROW_SCHEMA: OnceLock<SchemaRef> = OnceLock::new();
+
+fn stock_new_a_spot_arrow_schema() -> SchemaRef {
+    Arc::clone(
+        STOCK_NEW_A_SPOT_ARROW_SCHEMA.get_or_init(|| schema_to_arrow(&STOCK_NEW_A_SPOT_SCHEMA)),
+    )
+}
+
+const STOCK_AB_COMPARISON_COLUMNS: &[ColumnSpec] = &[
+    ColumnSpec {
+        id: "rank",
+        name: "rank",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-rank-label"),
+        description_key: None,
+        aliases: RANK_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "b_symbol",
+        name: "b_symbol",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-b-symbol-label"),
+        description_key: None,
+        aliases: B_SYMBOL_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "b_name",
+        name: "b_name",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-b-name-label"),
+        description_key: None,
+        aliases: B_NAME_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "b_latest_price",
+        name: "b_latest_price",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-b-latest-price-label"),
+        description_key: None,
+        aliases: B_LATEST_PRICE_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "b_pct_change",
+        name: "b_pct_change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-b-pct-change-label"),
+        description_key: None,
+        aliases: B_PCT_CHANGE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "a_symbol",
+        name: "a_symbol",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-a-symbol-label"),
+        description_key: None,
+        aliases: A_SYMBOL_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "a_name",
+        name: "a_name",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-a-name-label"),
+        description_key: None,
+        aliases: A_NAME_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "a_latest_price",
+        name: "a_latest_price",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-a-latest-price-label"),
+        description_key: None,
+        aliases: A_LATEST_PRICE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "a_pct_change",
+        name: "a_pct_change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-a-pct-change-label"),
+        description_key: None,
+        aliases: A_PCT_CHANGE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "price_ratio",
+        name: "price_ratio",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-price-ratio-label"),
+        description_key: None,
+        aliases: PRICE_RATIO_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+];
+
+static STOCK_AB_COMPARISON_SCHEMA: SchemaSpec = SchemaSpec {
+    id: "eastmoney.stock.ab_comparison.v1",
+    version: 1,
+    columns: STOCK_AB_COMPARISON_COLUMNS,
+};
+static STOCK_AB_COMPARISON_ARROW_SCHEMA: OnceLock<SchemaRef> = OnceLock::new();
+
+fn stock_ab_comparison_arrow_schema() -> SchemaRef {
+    Arc::clone(
+        STOCK_AB_COMPARISON_ARROW_SCHEMA
+            .get_or_init(|| schema_to_arrow(&STOCK_AB_COMPARISON_SCHEMA)),
+    )
+}
+
 #[derive(Debug, Clone, Copy)]
 struct ClistRequestSpec<'a> {
     url: &'a str,
     fs: &'a str,
     fields: &'a str,
     fid: &'a str,
+    fltt: &'a str,
+    ut: Option<&'a str>,
     extra_query: &'a [(&'a str, &'a str)],
 }
 
@@ -815,6 +1438,180 @@ static BOARD_NAME_ARROW_SCHEMA: OnceLock<SchemaRef> = OnceLock::new();
 
 fn board_name_arrow_schema() -> SchemaRef {
     Arc::clone(BOARD_NAME_ARROW_SCHEMA.get_or_init(|| schema_to_arrow(&BOARD_NAME_SCHEMA)))
+}
+
+const BOARD_CONS_COLUMNS: &[ColumnSpec] = &[
+    ColumnSpec {
+        id: "rank",
+        name: "rank",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-rank-label"),
+        description_key: None,
+        aliases: RANK_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "symbol",
+        name: "symbol",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-symbol-label"),
+        description_key: None,
+        aliases: SYMBOL_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "name",
+        name: "name",
+        dtype: DataTypeSpec::Utf8,
+        label_key: TextKey::new("column-name-label"),
+        description_key: None,
+        aliases: NAME_ALIASES,
+        unit: None,
+        nullable: false,
+    },
+    ColumnSpec {
+        id: "latest_price",
+        name: "latest_price",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-latest-price-label"),
+        description_key: None,
+        aliases: LATEST_PRICE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pct_change",
+        name: "pct_change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pct-change-label"),
+        description_key: None,
+        aliases: PCT_CHANGE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "change",
+        name: "change",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-change-label"),
+        description_key: None,
+        aliases: CHANGE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "volume",
+        name: "volume",
+        dtype: DataTypeSpec::Int64,
+        label_key: TextKey::new("column-volume-label"),
+        description_key: None,
+        aliases: VOLUME_ALIASES,
+        unit: Some(UNIT_SHARES),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "amount",
+        name: "amount",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-amount-label"),
+        description_key: None,
+        aliases: AMOUNT_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "amplitude",
+        name: "amplitude",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-amplitude-label"),
+        description_key: None,
+        aliases: AMPLITUDE_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "high",
+        name: "high",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-high-label"),
+        description_key: None,
+        aliases: HIGH_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "low",
+        name: "low",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-low-label"),
+        description_key: None,
+        aliases: LOW_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "open",
+        name: "open",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-open-label"),
+        description_key: None,
+        aliases: OPEN_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "previous_close",
+        name: "previous_close",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-previous-close-label"),
+        description_key: None,
+        aliases: PREVIOUS_CLOSE_ALIASES,
+        unit: Some(UNIT_CNY),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "turnover",
+        name: "turnover",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-turnover-label"),
+        description_key: None,
+        aliases: TURNOVER_ALIASES,
+        unit: Some(UNIT_PERCENT),
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pe_ttm",
+        name: "pe_ttm",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pe-ttm-label"),
+        description_key: None,
+        aliases: PE_TTM_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+    ColumnSpec {
+        id: "pb",
+        name: "pb",
+        dtype: DataTypeSpec::Float64,
+        label_key: TextKey::new("column-pb-label"),
+        description_key: None,
+        aliases: PB_ALIASES,
+        unit: None,
+        nullable: true,
+    },
+];
+
+static BOARD_CONS_SCHEMA: SchemaSpec = SchemaSpec {
+    id: "eastmoney.stock.board.constituent.v1",
+    version: 1,
+    columns: BOARD_CONS_COLUMNS,
+};
+static BOARD_CONS_ARROW_SCHEMA: OnceLock<SchemaRef> = OnceLock::new();
+
+fn board_cons_arrow_schema() -> SchemaRef {
+    Arc::clone(BOARD_CONS_ARROW_SCHEMA.get_or_init(|| schema_to_arrow(&BOARD_CONS_SCHEMA)))
 }
 
 const FUND_LOF_SPOT_COLUMNS: &[ColumnSpec] = &[
@@ -1356,7 +2153,7 @@ fn fund_etf_spot_arrow_schema() -> SchemaRef {
 }
 
 macro_rules! define_stock_spot_endpoint {
-    ($type:ident, $descriptor:ident, $name:literal, $title_key:literal, $description_key:literal, $fs:ident, $doc:literal) => {
+    ($type:ident, $descriptor:ident, $name:literal, $title_key:literal, $description_key:literal, $url:ident, $fs:ident, $doc:literal) => {
         const $descriptor: EndpointDescriptor = EndpointDescriptor {
             name: $name,
             provider: ProviderId::Eastmoney,
@@ -1438,15 +2235,109 @@ macro_rules! define_stock_spot_endpoint {
                     $descriptor,
                     self.cache_key(),
                     ClistRequestSpec {
-                        url: STOCK_CLIST_URL,
+                        url: $url,
                         fs: $fs,
                         fields: STOCK_SPOT_FIELDS,
                         fid: "f12",
+                        fltt: "2",
+                        ut: Some(EASTMONEY_CLIST_UT),
                         extra_query: &[],
                     },
                     self.page_size,
                 )
                 .await
+            }
+        }
+    };
+}
+
+macro_rules! define_stock_special_a_spot_endpoint {
+    ($type:ident, $descriptor:ident, $fs:ident, $doc:literal) => {
+        #[doc = $doc]
+        #[derive(Debug, Clone, PartialEq, Eq)]
+        pub struct $type {
+            /// Eastmoney page size.
+            pub page_size: u16,
+        }
+
+        impl $type {
+            /// Create a realtime spot quote request with compatibility defaults.
+            pub const fn new() -> Self {
+                Self { page_size: 100 }
+            }
+
+            /// Set Eastmoney page size.
+            pub const fn page_size(mut self, page_size: u16) -> Self {
+                self.page_size = page_size;
+                self
+            }
+
+            /// Static endpoint descriptor.
+            pub const fn descriptor() -> EndpointDescriptor {
+                $descriptor
+            }
+        }
+
+        impl Default for $type {
+            fn default() -> Self {
+                Self::new()
+            }
+        }
+
+        impl StaticSchema for $type {
+            const SCHEMA_ID: &'static str = STOCK_SPECIAL_A_SPOT_SCHEMA.id;
+            const SCHEMA_VERSION: u16 = STOCK_SPECIAL_A_SPOT_SCHEMA.version;
+
+            fn schema() -> &'static SchemaSpec {
+                &STOCK_SPECIAL_A_SPOT_SCHEMA
+            }
+        }
+
+        impl Validate for $type {
+            fn validate(&self) -> Result<()> {
+                validate_page_size(self.page_size)
+            }
+        }
+
+        impl RequestMeta for $type {
+            fn endpoint_name(&self) -> &'static str {
+                $descriptor.name
+            }
+
+            fn cache_key(&self) -> String {
+                format!("{}:page_size={}", self.endpoint_name(), self.page_size)
+            }
+        }
+
+        impl Endpoint for $type {
+            type Body = SourcePayload;
+            type Output = DataSet;
+
+            async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
+            where
+                Self: Sync,
+                T: Transport<Body = Self::Body> + Send + Sync,
+            {
+                self.validate()?;
+                let rows = fetch_clist_rows(
+                    transport,
+                    ClistRequestSpec {
+                        url: STOCK_SPECIAL_A_CLIST_URL,
+                        fs: $fs,
+                        fields: STOCK_SPECIAL_A_FIELDS,
+                        fid: "f3",
+                        fltt: "2",
+                        ut: Some(EASTMONEY_CLIST_UT),
+                        extra_query: &[],
+                    },
+                    self.page_size,
+                )
+                .await?;
+                StockSpecialASpotRowsParser {
+                    descriptor: $descriptor,
+                    request_key: self.cache_key(),
+                }
+                .parse_rows(rows)
             }
         }
     };
@@ -1458,6 +2349,7 @@ define_stock_spot_endpoint!(
     "stock_zh_a_spot_em",
     "endpoint-stock-zh-a-spot-em-title",
     "endpoint-stock-zh-a-spot-em-description",
+    STOCK_CLIST_URL,
     STOCK_ZH_A_SPOT_FS,
     "Eastmoney-backed `stock_zh_a_spot_em` endpoint."
 );
@@ -1468,6 +2360,7 @@ define_stock_spot_endpoint!(
     "stock_sh_a_spot_em",
     "endpoint-stock-sh-a-spot-em-title",
     "endpoint-stock-sh-a-spot-em-description",
+    STOCK_CLIST_URL,
     STOCK_SH_A_SPOT_FS,
     "Eastmoney-backed `stock_sh_a_spot_em` endpoint."
 );
@@ -1478,6 +2371,7 @@ define_stock_spot_endpoint!(
     "stock_sz_a_spot_em",
     "endpoint-stock-sz-a-spot-em-title",
     "endpoint-stock-sz-a-spot-em-description",
+    STOCK_CLIST_URL,
     STOCK_SZ_A_SPOT_FS,
     "Eastmoney-backed `stock_sz_a_spot_em` endpoint."
 );
@@ -1488,8 +2382,56 @@ define_stock_spot_endpoint!(
     "stock_bj_a_spot_em",
     "endpoint-stock-bj-a-spot-em-title",
     "endpoint-stock-bj-a-spot-em-description",
+    STOCK_CLIST_URL,
     STOCK_BJ_A_SPOT_FS,
     "Eastmoney-backed `stock_bj_a_spot_em` endpoint."
+);
+
+define_stock_spot_endpoint!(
+    StockCyASpotEm,
+    STOCK_CY_A_SPOT_EM_DESCRIPTOR,
+    "stock_cy_a_spot_em",
+    "endpoint-stock-cy-a-spot-em-title",
+    "endpoint-stock-cy-a-spot-em-description",
+    STOCK_CY_KC_CLIST_URL,
+    STOCK_CY_A_SPOT_FS,
+    "Eastmoney-backed `stock_cy_a_spot_em` endpoint."
+);
+
+define_stock_spot_endpoint!(
+    StockKcASpotEm,
+    STOCK_KC_A_SPOT_EM_DESCRIPTOR,
+    "stock_kc_a_spot_em",
+    "endpoint-stock-kc-a-spot-em-title",
+    "endpoint-stock-kc-a-spot-em-description",
+    STOCK_CY_KC_CLIST_URL,
+    STOCK_KC_A_SPOT_FS,
+    "Eastmoney-backed `stock_kc_a_spot_em` endpoint."
+);
+
+define_stock_spot_endpoint!(
+    StockZhBSpotEm,
+    STOCK_ZH_B_SPOT_EM_DESCRIPTOR,
+    "stock_zh_b_spot_em",
+    "endpoint-stock-zh-b-spot-em-title",
+    "endpoint-stock-zh-b-spot-em-description",
+    STOCK_B_CLIST_URL,
+    STOCK_ZH_B_SPOT_FS,
+    "Eastmoney-backed `stock_zh_b_spot_em` endpoint."
+);
+
+define_stock_special_a_spot_endpoint!(
+    StockZhAStEm,
+    STOCK_ZH_A_ST_EM_DESCRIPTOR,
+    STOCK_ZH_A_ST_FS,
+    "Eastmoney-backed `stock_zh_a_st_em` endpoint."
+);
+
+define_stock_special_a_spot_endpoint!(
+    StockZhAStopEm,
+    STOCK_ZH_A_STOP_EM_DESCRIPTOR,
+    STOCK_ZH_A_STOP_FS,
+    "Eastmoney-backed `stock_zh_a_stop_em` endpoint."
 );
 
 const STOCK_ZH_INDEX_SPOT_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
@@ -1522,6 +2464,48 @@ const FUND_ETF_SPOT_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
     description_key: Some(TextKey::new("endpoint-fund-etf-spot-em-description")),
 };
 
+const STOCK_NEW_A_SPOT_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
+    name: "stock_new_a_spot_em",
+    provider: ProviderId::Eastmoney,
+    market: Some(Market::CnA),
+    schema_id: STOCK_NEW_A_SPOT_SCHEMA.id,
+    schema_version: STOCK_NEW_A_SPOT_SCHEMA.version,
+    title_key: TextKey::new("endpoint-stock-new-a-spot-em-title"),
+    description_key: Some(TextKey::new("endpoint-stock-new-a-spot-em-description")),
+};
+
+const STOCK_ZH_A_ST_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
+    name: "stock_zh_a_st_em",
+    provider: ProviderId::Eastmoney,
+    market: Some(Market::CnA),
+    schema_id: STOCK_SPECIAL_A_SPOT_SCHEMA.id,
+    schema_version: STOCK_SPECIAL_A_SPOT_SCHEMA.version,
+    title_key: TextKey::new("endpoint-stock-zh-a-st-em-title"),
+    description_key: Some(TextKey::new("endpoint-stock-zh-a-st-em-description")),
+};
+
+const STOCK_ZH_A_STOP_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
+    name: "stock_zh_a_stop_em",
+    provider: ProviderId::Eastmoney,
+    market: Some(Market::CnA),
+    schema_id: STOCK_SPECIAL_A_SPOT_SCHEMA.id,
+    schema_version: STOCK_SPECIAL_A_SPOT_SCHEMA.version,
+    title_key: TextKey::new("endpoint-stock-zh-a-stop-em-title"),
+    description_key: Some(TextKey::new("endpoint-stock-zh-a-stop-em-description")),
+};
+
+const STOCK_ZH_AB_COMPARISON_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
+    name: "stock_zh_ab_comparison_em",
+    provider: ProviderId::Eastmoney,
+    market: Some(Market::CnA),
+    schema_id: STOCK_AB_COMPARISON_SCHEMA.id,
+    schema_version: STOCK_AB_COMPARISON_SCHEMA.version,
+    title_key: TextKey::new("endpoint-stock-zh-ab-comparison-em-title"),
+    description_key: Some(TextKey::new(
+        "endpoint-stock-zh-ab-comparison-em-description",
+    )),
+};
+
 const STOCK_BOARD_INDUSTRY_NAME_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
     name: "stock_board_industry_name_em",
     provider: ProviderId::Eastmoney,
@@ -1543,6 +2527,30 @@ const STOCK_BOARD_CONCEPT_NAME_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescr
     title_key: TextKey::new("endpoint-stock-board-concept-name-em-title"),
     description_key: Some(TextKey::new(
         "endpoint-stock-board-concept-name-em-description",
+    )),
+};
+
+const STOCK_BOARD_INDUSTRY_CONS_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
+    name: "stock_board_industry_cons_em",
+    provider: ProviderId::Eastmoney,
+    market: Some(Market::CnA),
+    schema_id: BOARD_CONS_SCHEMA.id,
+    schema_version: BOARD_CONS_SCHEMA.version,
+    title_key: TextKey::new("endpoint-stock-board-industry-cons-em-title"),
+    description_key: Some(TextKey::new(
+        "endpoint-stock-board-industry-cons-em-description",
+    )),
+};
+
+const STOCK_BOARD_CONCEPT_CONS_EM_DESCRIPTOR: EndpointDescriptor = EndpointDescriptor {
+    name: "stock_board_concept_cons_em",
+    provider: ProviderId::Eastmoney,
+    market: Some(Market::CnA),
+    schema_id: BOARD_CONS_SCHEMA.id,
+    schema_version: BOARD_CONS_SCHEMA.version,
+    title_key: TextKey::new("endpoint-stock-board-concept-cons-em-title"),
+    description_key: Some(TextKey::new(
+        "endpoint-stock-board-concept-cons-em-description",
     )),
 };
 
@@ -1594,6 +2602,8 @@ impl IndexSpotCategory {
                 fs: MAIN_INDEX_SPOT_FS,
                 fields: INDEX_SPOT_FIELDS,
                 fid: "",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: MAIN_INDEX_QUERY,
             },
             Self::Shanghai => ClistRequestSpec {
@@ -1601,6 +2611,8 @@ impl IndexSpotCategory {
                 fs: SH_INDEX_SPOT_FS,
                 fields: INDEX_SPOT_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: WBP2U_QUERY,
             },
             Self::Shenzhen => ClistRequestSpec {
@@ -1608,6 +2620,8 @@ impl IndexSpotCategory {
                 fs: SZ_INDEX_SPOT_FS,
                 fields: INDEX_SPOT_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: WBP2U_QUERY,
             },
             Self::Components => ClistRequestSpec {
@@ -1615,6 +2629,8 @@ impl IndexSpotCategory {
                 fs: COMPONENT_INDEX_SPOT_FS,
                 fields: INDEX_SPOT_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: WBP2U_QUERY,
             },
             Self::Csi => ClistRequestSpec {
@@ -1622,6 +2638,8 @@ impl IndexSpotCategory {
                 fs: CSI_INDEX_SPOT_FS,
                 fields: INDEX_SPOT_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: WBP2U_QUERY,
             },
         }
@@ -1801,6 +2819,8 @@ impl Endpoint for FundLofSpotEm {
                 fs: FUND_LOF_SPOT_FS,
                 fields: FUND_LOF_SPOT_FIELDS,
                 fid: "f3",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: WBP2U_QUERY,
             },
             self.page_size,
@@ -1887,6 +2907,8 @@ impl Endpoint for FundEtfSpotEm {
                 fs: FUND_ETF_SPOT_FS,
                 fields: FUND_ETF_SPOT_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: WBP2U_QUERY,
             },
             self.page_size,
@@ -1894,6 +2916,182 @@ impl Endpoint for FundEtfSpotEm {
         .await?;
         FundEtfSpotRowsParser {
             descriptor: FUND_ETF_SPOT_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
+        }
+        .parse_rows(rows)
+    }
+}
+
+/// Eastmoney-backed `stock_new_a_spot_em` endpoint.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StockNewASpotEm {
+    /// Eastmoney page size.
+    pub page_size: u16,
+}
+
+impl StockNewASpotEm {
+    /// Create a new A-share realtime spot quote request with compatibility defaults.
+    pub const fn new() -> Self {
+        Self { page_size: 100 }
+    }
+
+    /// Set Eastmoney page size.
+    pub const fn page_size(mut self, page_size: u16) -> Self {
+        self.page_size = page_size;
+        self
+    }
+
+    /// Static endpoint descriptor.
+    pub const fn descriptor() -> EndpointDescriptor {
+        STOCK_NEW_A_SPOT_EM_DESCRIPTOR
+    }
+}
+
+impl Default for StockNewASpotEm {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl StaticSchema for StockNewASpotEm {
+    const SCHEMA_ID: &'static str = STOCK_NEW_A_SPOT_SCHEMA.id;
+    const SCHEMA_VERSION: u16 = STOCK_NEW_A_SPOT_SCHEMA.version;
+
+    fn schema() -> &'static SchemaSpec {
+        &STOCK_NEW_A_SPOT_SCHEMA
+    }
+}
+
+impl Validate for StockNewASpotEm {
+    fn validate(&self) -> Result<()> {
+        validate_page_size(self.page_size)
+    }
+}
+
+impl RequestMeta for StockNewASpotEm {
+    fn endpoint_name(&self) -> &'static str {
+        STOCK_NEW_A_SPOT_EM_DESCRIPTOR.name
+    }
+
+    fn cache_key(&self) -> String {
+        format!("{}:page_size={}", self.endpoint_name(), self.page_size)
+    }
+}
+
+impl Endpoint for StockNewASpotEm {
+    type Body = SourcePayload;
+    type Output = DataSet;
+
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
+    where
+        Self: Sync,
+        T: Transport<Body = Self::Body> + Send + Sync,
+    {
+        self.validate()?;
+        let rows = fetch_clist_rows(
+            transport,
+            ClistRequestSpec {
+                url: STOCK_CLIST_URL,
+                fs: STOCK_NEW_A_SPOT_FS,
+                fields: STOCK_NEW_A_SPOT_FIELDS,
+                fid: "f26",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: WBP2U_QUERY,
+            },
+            self.page_size,
+        )
+        .await?;
+        StockNewASpotRowsParser {
+            descriptor: STOCK_NEW_A_SPOT_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
+        }
+        .parse_rows(rows)
+    }
+}
+
+/// Eastmoney-backed `stock_zh_ab_comparison_em` endpoint.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StockZhAbComparisonEm {
+    /// Eastmoney page size.
+    pub page_size: u16,
+}
+
+impl StockZhAbComparisonEm {
+    /// Create an A/B-share comparison request with compatibility defaults.
+    pub const fn new() -> Self {
+        Self { page_size: 100 }
+    }
+
+    /// Set Eastmoney page size.
+    pub const fn page_size(mut self, page_size: u16) -> Self {
+        self.page_size = page_size;
+        self
+    }
+
+    /// Static endpoint descriptor.
+    pub const fn descriptor() -> EndpointDescriptor {
+        STOCK_ZH_AB_COMPARISON_EM_DESCRIPTOR
+    }
+}
+
+impl Default for StockZhAbComparisonEm {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl StaticSchema for StockZhAbComparisonEm {
+    const SCHEMA_ID: &'static str = STOCK_AB_COMPARISON_SCHEMA.id;
+    const SCHEMA_VERSION: u16 = STOCK_AB_COMPARISON_SCHEMA.version;
+
+    fn schema() -> &'static SchemaSpec {
+        &STOCK_AB_COMPARISON_SCHEMA
+    }
+}
+
+impl Validate for StockZhAbComparisonEm {
+    fn validate(&self) -> Result<()> {
+        validate_page_size(self.page_size)
+    }
+}
+
+impl RequestMeta for StockZhAbComparisonEm {
+    fn endpoint_name(&self) -> &'static str {
+        STOCK_ZH_AB_COMPARISON_EM_DESCRIPTOR.name
+    }
+
+    fn cache_key(&self) -> String {
+        format!("{}:page_size={}", self.endpoint_name(), self.page_size)
+    }
+}
+
+impl Endpoint for StockZhAbComparisonEm {
+    type Body = SourcePayload;
+    type Output = DataSet;
+
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
+    where
+        Self: Sync,
+        T: Transport<Body = Self::Body> + Send + Sync,
+    {
+        self.validate()?;
+        let rows = fetch_clist_rows(
+            transport,
+            ClistRequestSpec {
+                url: STOCK_AB_COMPARISON_CLIST_URL,
+                fs: STOCK_AB_COMPARISON_FS,
+                fields: STOCK_AB_COMPARISON_FIELDS,
+                fid: "f199",
+                fltt: "1",
+                ut: None,
+                extra_query: &[("dect", "1"), ("wbp2u", "|0|0|0|web")],
+            },
+            self.page_size,
+        )
+        .await?;
+        StockAbComparisonRowsParser {
+            descriptor: STOCK_ZH_AB_COMPARISON_EM_DESCRIPTOR,
             request_key: self.cache_key(),
         }
         .parse_rows(rows)
@@ -1975,6 +3173,8 @@ impl Endpoint for StockBoardIndustryNameEm {
                 fs: BOARD_INDUSTRY_FS,
                 fields: BOARD_NAME_FIELDS,
                 fid: "f3",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: &[],
             },
             self.page_size,
@@ -2058,8 +3258,214 @@ impl Endpoint for StockBoardConceptNameEm {
                 fs: BOARD_CONCEPT_FS,
                 fields: BOARD_NAME_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: &[],
             },
+            self.page_size,
+        )
+        .await
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum BoardSourceKind {
+    Industry,
+    Concept,
+}
+
+impl BoardSourceKind {
+    const fn name_request_spec(self) -> ClistRequestSpec<'static> {
+        match self {
+            Self::Industry => ClistRequestSpec {
+                url: BOARD_INDUSTRY_CLIST_URL,
+                fs: BOARD_INDUSTRY_FS,
+                fields: BOARD_NAME_FIELDS,
+                fid: "f3",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            Self::Concept => ClistRequestSpec {
+                url: BOARD_CONCEPT_CLIST_URL,
+                fs: BOARD_CONCEPT_FS,
+                fields: BOARD_NAME_FIELDS,
+                fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+        }
+    }
+
+    const fn constituent_fid(self) -> &'static str {
+        match self {
+            Self::Industry => "f3",
+            Self::Concept => "f12",
+        }
+    }
+}
+
+/// Eastmoney-backed `stock_board_industry_cons_em` endpoint.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StockBoardIndustryConsEm {
+    /// Board name or Eastmoney BK code.
+    pub symbol: String,
+    /// Eastmoney page size.
+    pub page_size: u16,
+}
+
+impl StockBoardIndustryConsEm {
+    /// Create an industry board constituent request with compatibility defaults.
+    pub fn new(symbol: impl Into<String>) -> Self {
+        Self {
+            symbol: symbol.into(),
+            page_size: 100,
+        }
+    }
+
+    /// Set Eastmoney page size.
+    pub const fn page_size(mut self, page_size: u16) -> Self {
+        self.page_size = page_size;
+        self
+    }
+
+    /// Static endpoint descriptor.
+    pub const fn descriptor() -> EndpointDescriptor {
+        STOCK_BOARD_INDUSTRY_CONS_EM_DESCRIPTOR
+    }
+}
+
+impl StaticSchema for StockBoardIndustryConsEm {
+    const SCHEMA_ID: &'static str = BOARD_CONS_SCHEMA.id;
+    const SCHEMA_VERSION: u16 = BOARD_CONS_SCHEMA.version;
+
+    fn schema() -> &'static SchemaSpec {
+        &BOARD_CONS_SCHEMA
+    }
+}
+
+impl Validate for StockBoardIndustryConsEm {
+    fn validate(&self) -> Result<()> {
+        validate_page_size(self.page_size)?;
+        validate_symbol(&self.symbol)
+    }
+}
+
+impl RequestMeta for StockBoardIndustryConsEm {
+    fn endpoint_name(&self) -> &'static str {
+        STOCK_BOARD_INDUSTRY_CONS_EM_DESCRIPTOR.name
+    }
+
+    fn cache_key(&self) -> String {
+        format!(
+            "{}:{}:page_size={}",
+            self.endpoint_name(),
+            self.symbol,
+            self.page_size
+        )
+    }
+}
+
+impl Endpoint for StockBoardIndustryConsEm {
+    type Body = SourcePayload;
+    type Output = DataSet;
+
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
+    where
+        Self: Sync,
+        T: Transport<Body = Self::Body> + Send + Sync,
+    {
+        self.validate()?;
+        fetch_board_constituents(
+            transport,
+            BoardSourceKind::Industry,
+            STOCK_BOARD_INDUSTRY_CONS_EM_DESCRIPTOR,
+            self.cache_key(),
+            &self.symbol,
+            self.page_size,
+        )
+        .await
+    }
+}
+
+/// Eastmoney-backed `stock_board_concept_cons_em` endpoint.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StockBoardConceptConsEm {
+    /// Board name or Eastmoney BK code.
+    pub symbol: String,
+    /// Eastmoney page size.
+    pub page_size: u16,
+}
+
+impl StockBoardConceptConsEm {
+    /// Create a concept board constituent request with compatibility defaults.
+    pub fn new(symbol: impl Into<String>) -> Self {
+        Self {
+            symbol: symbol.into(),
+            page_size: 100,
+        }
+    }
+
+    /// Set Eastmoney page size.
+    pub const fn page_size(mut self, page_size: u16) -> Self {
+        self.page_size = page_size;
+        self
+    }
+
+    /// Static endpoint descriptor.
+    pub const fn descriptor() -> EndpointDescriptor {
+        STOCK_BOARD_CONCEPT_CONS_EM_DESCRIPTOR
+    }
+}
+
+impl StaticSchema for StockBoardConceptConsEm {
+    const SCHEMA_ID: &'static str = BOARD_CONS_SCHEMA.id;
+    const SCHEMA_VERSION: u16 = BOARD_CONS_SCHEMA.version;
+
+    fn schema() -> &'static SchemaSpec {
+        &BOARD_CONS_SCHEMA
+    }
+}
+
+impl Validate for StockBoardConceptConsEm {
+    fn validate(&self) -> Result<()> {
+        validate_page_size(self.page_size)?;
+        validate_symbol(&self.symbol)
+    }
+}
+
+impl RequestMeta for StockBoardConceptConsEm {
+    fn endpoint_name(&self) -> &'static str {
+        STOCK_BOARD_CONCEPT_CONS_EM_DESCRIPTOR.name
+    }
+
+    fn cache_key(&self) -> String {
+        format!(
+            "{}:{}:page_size={}",
+            self.endpoint_name(),
+            self.symbol,
+            self.page_size
+        )
+    }
+}
+
+impl Endpoint for StockBoardConceptConsEm {
+    type Body = SourcePayload;
+    type Output = DataSet;
+
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
+    where
+        Self: Sync,
+        T: Transport<Body = Self::Body> + Send + Sync,
+    {
+        self.validate()?;
+        fetch_board_constituents(
+            transport,
+            BoardSourceKind::Concept,
+            STOCK_BOARD_CONCEPT_CONS_EM_DESCRIPTOR,
+            self.cache_key(),
+            &self.symbol,
             self.page_size,
         )
         .await
@@ -2071,6 +3477,17 @@ fn validate_page_size(page_size: u16) -> Result<()> {
         Err(Error::new(
             ErrorKind::InvalidRequest,
             "page_size must be greater than zero",
+        ))
+    } else {
+        Ok(())
+    }
+}
+
+fn validate_symbol(symbol: &str) -> Result<()> {
+    if symbol.trim().is_empty() {
+        Err(Error::new(
+            ErrorKind::InvalidRequest,
+            "symbol must not be empty",
         ))
     } else {
         Ok(())
@@ -2111,6 +3528,73 @@ where
         request_key,
     }
     .parse_rows(rows)
+}
+
+async fn fetch_board_constituents<T>(
+    transport: &T,
+    kind: BoardSourceKind,
+    descriptor: EndpointDescriptor,
+    request_key: String,
+    symbol: &str,
+    page_size: u16,
+) -> Result<DataSet>
+where
+    T: Transport<Body = SourcePayload> + Send + Sync,
+{
+    let board_code = resolve_board_code(transport, kind, symbol, page_size).await?;
+    let fs = format!("b:{board_code} f:!50");
+    let rows = fetch_clist_rows(
+        transport,
+        ClistRequestSpec {
+            url: BOARD_CONS_CLIST_URL,
+            fs: &fs,
+            fields: BOARD_CONS_FIELDS,
+            fid: kind.constituent_fid(),
+            fltt: "2",
+            ut: Some(EASTMONEY_CLIST_UT),
+            extra_query: &[],
+        },
+        page_size,
+    )
+    .await?;
+    BoardConstituentRowsParser {
+        descriptor,
+        request_key,
+    }
+    .parse_rows(rows)
+}
+
+async fn resolve_board_code<T>(
+    transport: &T,
+    kind: BoardSourceKind,
+    symbol: &str,
+    page_size: u16,
+) -> Result<String>
+where
+    T: Transport<Body = SourcePayload> + Send + Sync,
+{
+    if is_board_code(symbol) {
+        return Ok(symbol.to_owned());
+    }
+
+    let rows = fetch_clist_rows(transport, kind.name_request_spec(), page_size).await?;
+    rows.into_iter()
+        .find(|row| row.name == symbol)
+        .map(|row| row.symbol)
+        .ok_or_else(|| {
+            Error::new(
+                ErrorKind::InvalidRequest,
+                format!("unknown Eastmoney board name: {symbol}"),
+            )
+        })
+}
+
+fn is_board_code(symbol: &str) -> bool {
+    let bytes = symbol.as_bytes();
+    bytes.len() == 6
+        && bytes[0] == b'B'
+        && bytes[1] == b'K'
+        && bytes[2..].iter().all(u8::is_ascii_digit)
 }
 
 async fn fetch_clist_rows<T>(
@@ -2231,6 +3715,261 @@ impl SpotRowsParser {
                 Arc::new(pct_change_5m.finish()),
                 Arc::new(pct_change_60d.finish()),
                 Arc::new(ytd_pct_change.finish()),
+            ],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))?;
+
+        DataSet::with_descriptor(
+            DataSetDescriptor {
+                endpoint: self.descriptor,
+                request_key: self.request_key.clone(),
+            },
+            schema,
+            vec![batch],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))
+    }
+}
+
+struct StockNewASpotRowsParser {
+    descriptor: EndpointDescriptor,
+    request_key: String,
+}
+
+struct StockSpecialASpotRowsParser {
+    descriptor: EndpointDescriptor,
+    request_key: String,
+}
+
+impl StockSpecialASpotRowsParser {
+    fn parse_rows(&self, mut rows: Vec<SpotRow>) -> Result<DataSet> {
+        apply_spot_ordering(&mut rows, SpotOrdering::PctChangeDesc);
+        let row_count = rows.len();
+
+        let mut rank = Int64Builder::with_capacity(row_count);
+        let mut symbol = StringBuilder::with_capacity(row_count, symbol_value_capacity(&rows));
+        let mut name = StringBuilder::with_capacity(row_count, name_value_capacity(&rows));
+        let mut latest_price = Float64Builder::with_capacity(row_count);
+        let mut pct_change = Float64Builder::with_capacity(row_count);
+        let mut change = Float64Builder::with_capacity(row_count);
+        let mut volume = Int64Builder::with_capacity(row_count);
+        let mut amount = Float64Builder::with_capacity(row_count);
+        let mut amplitude = Float64Builder::with_capacity(row_count);
+        let mut high = Float64Builder::with_capacity(row_count);
+        let mut low = Float64Builder::with_capacity(row_count);
+        let mut open = Float64Builder::with_capacity(row_count);
+        let mut previous_close = Float64Builder::with_capacity(row_count);
+        let mut volume_ratio = Float64Builder::with_capacity(row_count);
+        let mut turnover = Float64Builder::with_capacity(row_count);
+        let mut pe_ttm = Float64Builder::with_capacity(row_count);
+        let mut pb = Float64Builder::with_capacity(row_count);
+
+        for (index, row) in rows.iter().enumerate() {
+            rank.append_value((index + 1) as i64);
+            symbol.append_value(&row.symbol);
+            name.append_value(&row.name);
+            append_optional_f64(&mut latest_price, row.latest_price);
+            append_optional_f64(&mut pct_change, row.pct_change);
+            append_optional_f64(&mut change, row.change);
+            append_optional_i64(&mut volume, row.volume);
+            append_optional_f64(&mut amount, row.amount);
+            append_optional_f64(&mut amplitude, row.amplitude);
+            append_optional_f64(&mut high, row.high);
+            append_optional_f64(&mut low, row.low);
+            append_optional_f64(&mut open, row.open);
+            append_optional_f64(&mut previous_close, row.previous_close);
+            append_optional_f64(&mut volume_ratio, row.volume_ratio);
+            append_optional_f64(&mut turnover, row.turnover);
+            append_optional_f64(&mut pe_ttm, row.pe_ttm);
+            append_optional_f64(&mut pb, row.pb);
+        }
+
+        let schema = stock_special_a_spot_arrow_schema();
+        let batch = RecordBatch::try_new(
+            schema.clone(),
+            vec![
+                Arc::new(rank.finish()) as ArrayRef,
+                Arc::new(symbol.finish()),
+                Arc::new(name.finish()),
+                Arc::new(latest_price.finish()),
+                Arc::new(pct_change.finish()),
+                Arc::new(change.finish()),
+                Arc::new(volume.finish()),
+                Arc::new(amount.finish()),
+                Arc::new(amplitude.finish()),
+                Arc::new(high.finish()),
+                Arc::new(low.finish()),
+                Arc::new(open.finish()),
+                Arc::new(previous_close.finish()),
+                Arc::new(volume_ratio.finish()),
+                Arc::new(turnover.finish()),
+                Arc::new(pe_ttm.finish()),
+                Arc::new(pb.finish()),
+            ],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))?;
+
+        DataSet::with_descriptor(
+            DataSetDescriptor {
+                endpoint: self.descriptor,
+                request_key: self.request_key.clone(),
+            },
+            schema,
+            vec![batch],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))
+    }
+}
+
+impl StockNewASpotRowsParser {
+    fn parse_rows(&self, mut rows: Vec<SpotRow>) -> Result<DataSet> {
+        apply_spot_ordering(&mut rows, SpotOrdering::PctChangeDesc);
+        let row_count = rows.len();
+
+        let mut rank = Int64Builder::with_capacity(row_count);
+        let mut symbol = StringBuilder::with_capacity(row_count, symbol_value_capacity(&rows));
+        let mut name = StringBuilder::with_capacity(row_count, name_value_capacity(&rows));
+        let mut latest_price = Float64Builder::with_capacity(row_count);
+        let mut pct_change = Float64Builder::with_capacity(row_count);
+        let mut change = Float64Builder::with_capacity(row_count);
+        let mut volume = Int64Builder::with_capacity(row_count);
+        let mut amount = Float64Builder::with_capacity(row_count);
+        let mut amplitude = Float64Builder::with_capacity(row_count);
+        let mut high = Float64Builder::with_capacity(row_count);
+        let mut low = Float64Builder::with_capacity(row_count);
+        let mut open = Float64Builder::with_capacity(row_count);
+        let mut previous_close = Float64Builder::with_capacity(row_count);
+        let mut volume_ratio = Float64Builder::with_capacity(row_count);
+        let mut turnover = Float64Builder::with_capacity(row_count);
+        let mut pe_ttm = Float64Builder::with_capacity(row_count);
+        let mut pb = Float64Builder::with_capacity(row_count);
+        let mut listing_date = Date32Builder::with_capacity(row_count);
+        let mut total_market_cap = Float64Builder::with_capacity(row_count);
+        let mut free_float_market_cap = Float64Builder::with_capacity(row_count);
+        let mut speed = Float64Builder::with_capacity(row_count);
+        let mut pct_change_5m = Float64Builder::with_capacity(row_count);
+        let mut pct_change_60d = Float64Builder::with_capacity(row_count);
+        let mut ytd_pct_change = Float64Builder::with_capacity(row_count);
+
+        for (index, row) in rows.iter().enumerate() {
+            rank.append_value((index + 1) as i64);
+            symbol.append_value(&row.symbol);
+            name.append_value(&row.name);
+            append_optional_f64(&mut latest_price, row.latest_price);
+            append_optional_f64(&mut pct_change, row.pct_change);
+            append_optional_f64(&mut change, row.change);
+            append_optional_i64(&mut volume, row.volume);
+            append_optional_f64(&mut amount, row.amount);
+            append_optional_f64(&mut amplitude, row.amplitude);
+            append_optional_f64(&mut high, row.high);
+            append_optional_f64(&mut low, row.low);
+            append_optional_f64(&mut open, row.open);
+            append_optional_f64(&mut previous_close, row.previous_close);
+            append_optional_f64(&mut volume_ratio, row.volume_ratio);
+            append_optional_f64(&mut turnover, row.turnover);
+            append_optional_f64(&mut pe_ttm, row.pe_ttm);
+            append_optional_f64(&mut pb, row.pb);
+            append_optional_date32(&mut listing_date, row.listing_date);
+            append_optional_f64(&mut total_market_cap, row.total_market_cap);
+            append_optional_f64(&mut free_float_market_cap, row.free_float_market_cap);
+            append_optional_f64(&mut speed, row.speed);
+            append_optional_f64(&mut pct_change_5m, row.pct_change_5m);
+            append_optional_f64(&mut pct_change_60d, row.pct_change_60d);
+            append_optional_f64(&mut ytd_pct_change, row.ytd_pct_change);
+        }
+
+        let schema = stock_new_a_spot_arrow_schema();
+        let batch = RecordBatch::try_new(
+            schema.clone(),
+            vec![
+                Arc::new(rank.finish()) as ArrayRef,
+                Arc::new(symbol.finish()),
+                Arc::new(name.finish()),
+                Arc::new(latest_price.finish()),
+                Arc::new(pct_change.finish()),
+                Arc::new(change.finish()),
+                Arc::new(volume.finish()),
+                Arc::new(amount.finish()),
+                Arc::new(amplitude.finish()),
+                Arc::new(high.finish()),
+                Arc::new(low.finish()),
+                Arc::new(open.finish()),
+                Arc::new(previous_close.finish()),
+                Arc::new(volume_ratio.finish()),
+                Arc::new(turnover.finish()),
+                Arc::new(pe_ttm.finish()),
+                Arc::new(pb.finish()),
+                Arc::new(listing_date.finish()),
+                Arc::new(total_market_cap.finish()),
+                Arc::new(free_float_market_cap.finish()),
+                Arc::new(speed.finish()),
+                Arc::new(pct_change_5m.finish()),
+                Arc::new(pct_change_60d.finish()),
+                Arc::new(ytd_pct_change.finish()),
+            ],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))?;
+
+        DataSet::with_descriptor(
+            DataSetDescriptor {
+                endpoint: self.descriptor,
+                request_key: self.request_key.clone(),
+            },
+            schema,
+            vec![batch],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))
+    }
+}
+
+struct StockAbComparisonRowsParser {
+    descriptor: EndpointDescriptor,
+    request_key: String,
+}
+
+impl StockAbComparisonRowsParser {
+    fn parse_rows(&self, mut rows: Vec<SpotRow>) -> Result<DataSet> {
+        apply_spot_ordering(&mut rows, SpotOrdering::PctChangeDesc);
+        let row_count = rows.len();
+
+        let mut rank = Int64Builder::with_capacity(row_count);
+        let mut b_symbol = StringBuilder::with_capacity(row_count, b_symbol_value_capacity(&rows));
+        let mut b_name = StringBuilder::with_capacity(row_count, b_name_value_capacity(&rows));
+        let mut b_latest_price = Float64Builder::with_capacity(row_count);
+        let mut b_pct_change = Float64Builder::with_capacity(row_count);
+        let mut a_symbol = StringBuilder::with_capacity(row_count, symbol_value_capacity(&rows));
+        let mut a_name = StringBuilder::with_capacity(row_count, name_value_capacity(&rows));
+        let mut a_latest_price = Float64Builder::with_capacity(row_count);
+        let mut a_pct_change = Float64Builder::with_capacity(row_count);
+        let mut price_ratio = Float64Builder::with_capacity(row_count);
+
+        for (index, row) in rows.iter().enumerate() {
+            rank.append_value((index + 1) as i64);
+            b_symbol.append_value(required_row_text(row.b_symbol.as_deref(), "b_symbol")?);
+            b_name.append_value(required_row_text(row.b_name.as_deref(), "b_name")?);
+            append_optional_scaled_f64(&mut b_latest_price, row.latest_price, 100.0);
+            append_optional_scaled_f64(&mut b_pct_change, row.pct_change, 100.0);
+            a_symbol.append_value(&row.symbol);
+            a_name.append_value(&row.name);
+            append_optional_scaled_f64(&mut a_latest_price, row.a_latest_price, 100.0);
+            append_optional_scaled_f64(&mut a_pct_change, row.a_pct_change, 100.0);
+            append_optional_scaled_f64(&mut price_ratio, row.price_ratio, 100.0);
+        }
+
+        let schema = stock_ab_comparison_arrow_schema();
+        let batch = RecordBatch::try_new(
+            schema.clone(),
+            vec![
+                Arc::new(rank.finish()) as ArrayRef,
+                Arc::new(b_symbol.finish()),
+                Arc::new(b_name.finish()),
+                Arc::new(b_latest_price.finish()),
+                Arc::new(b_pct_change.finish()),
+                Arc::new(a_symbol.finish()),
+                Arc::new(a_name.finish()),
+                Arc::new(a_latest_price.finish()),
+                Arc::new(a_pct_change.finish()),
+                Arc::new(price_ratio.finish()),
             ],
         )
         .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))?;
@@ -2548,6 +4287,87 @@ impl FundEtfSpotRowsParser {
     }
 }
 
+struct BoardConstituentRowsParser {
+    descriptor: EndpointDescriptor,
+    request_key: String,
+}
+
+impl BoardConstituentRowsParser {
+    fn parse_rows(&self, rows: Vec<SpotRow>) -> Result<DataSet> {
+        let row_count = rows.len();
+
+        let mut rank = Int64Builder::with_capacity(row_count);
+        let mut symbol = StringBuilder::with_capacity(row_count, symbol_value_capacity(&rows));
+        let mut name = StringBuilder::with_capacity(row_count, name_value_capacity(&rows));
+        let mut latest_price = Float64Builder::with_capacity(row_count);
+        let mut pct_change = Float64Builder::with_capacity(row_count);
+        let mut change = Float64Builder::with_capacity(row_count);
+        let mut volume = Int64Builder::with_capacity(row_count);
+        let mut amount = Float64Builder::with_capacity(row_count);
+        let mut amplitude = Float64Builder::with_capacity(row_count);
+        let mut high = Float64Builder::with_capacity(row_count);
+        let mut low = Float64Builder::with_capacity(row_count);
+        let mut open = Float64Builder::with_capacity(row_count);
+        let mut previous_close = Float64Builder::with_capacity(row_count);
+        let mut turnover = Float64Builder::with_capacity(row_count);
+        let mut pe_ttm = Float64Builder::with_capacity(row_count);
+        let mut pb = Float64Builder::with_capacity(row_count);
+
+        for (index, row) in rows.iter().enumerate() {
+            rank.append_value((index + 1) as i64);
+            symbol.append_value(&row.symbol);
+            name.append_value(&row.name);
+            append_optional_f64(&mut latest_price, row.latest_price);
+            append_optional_f64(&mut pct_change, row.pct_change);
+            append_optional_f64(&mut change, row.change);
+            append_optional_i64(&mut volume, row.volume);
+            append_optional_f64(&mut amount, row.amount);
+            append_optional_f64(&mut amplitude, row.amplitude);
+            append_optional_f64(&mut high, row.high);
+            append_optional_f64(&mut low, row.low);
+            append_optional_f64(&mut open, row.open);
+            append_optional_f64(&mut previous_close, row.previous_close);
+            append_optional_f64(&mut turnover, row.turnover);
+            append_optional_f64(&mut pe_ttm, row.pe_ttm);
+            append_optional_f64(&mut pb, row.pb);
+        }
+
+        let schema = board_cons_arrow_schema();
+        let batch = RecordBatch::try_new(
+            schema.clone(),
+            vec![
+                Arc::new(rank.finish()) as ArrayRef,
+                Arc::new(symbol.finish()),
+                Arc::new(name.finish()),
+                Arc::new(latest_price.finish()),
+                Arc::new(pct_change.finish()),
+                Arc::new(change.finish()),
+                Arc::new(volume.finish()),
+                Arc::new(amount.finish()),
+                Arc::new(amplitude.finish()),
+                Arc::new(high.finish()),
+                Arc::new(low.finish()),
+                Arc::new(open.finish()),
+                Arc::new(previous_close.finish()),
+                Arc::new(turnover.finish()),
+                Arc::new(pe_ttm.finish()),
+                Arc::new(pb.finish()),
+            ],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))?;
+
+        DataSet::with_descriptor(
+            DataSetDescriptor {
+                endpoint: self.descriptor,
+                request_key: self.request_key.clone(),
+            },
+            schema,
+            vec![batch],
+        )
+        .map_err(|err| Error::new(ErrorKind::Schema, err.to_string()))
+    }
+}
+
 struct BoardRowsParser {
     descriptor: EndpointDescriptor,
     request_key: String,
@@ -2713,6 +4533,8 @@ struct SpotWireRow<'a> {
     #[serde(default, borrow)]
     f25: Cell<'a>,
     #[serde(default, borrow)]
+    f26: Cell<'a>,
+    #[serde(default, borrow)]
     f30: Cell<'a>,
     #[serde(default, borrow)]
     f31: Cell<'a>,
@@ -2755,6 +4577,16 @@ struct SpotWireRow<'a> {
     #[serde(default, borrow)]
     f184: Cell<'a>,
     #[serde(default, borrow)]
+    f196: Cell<'a>,
+    #[serde(default, borrow)]
+    f197: Cell<'a>,
+    #[serde(default, borrow)]
+    f199: Cell<'a>,
+    #[serde(default, borrow)]
+    f201: Cell<'a>,
+    #[serde(default, borrow)]
+    f203: Cell<'a>,
+    #[serde(default, borrow)]
     f140: Cell<'a>,
     #[serde(default, borrow)]
     f297: Cell<'a>,
@@ -2788,6 +4620,7 @@ struct SpotRow {
     pct_change_5m: Option<f64>,
     pct_change_60d: Option<f64>,
     ytd_pct_change: Option<f64>,
+    listing_date: Option<i32>,
     current_volume: Option<f64>,
     bid_one: Option<f64>,
     ask_one: Option<f64>,
@@ -2813,6 +4646,11 @@ struct SpotRow {
     falling_count: Option<i64>,
     leading_stock: Option<String>,
     leading_stock_pct_change: Option<f64>,
+    b_symbol: Option<String>,
+    b_name: Option<String>,
+    a_latest_price: Option<f64>,
+    a_pct_change: Option<f64>,
+    price_ratio: Option<f64>,
 }
 
 impl TryFrom<SpotWireRow<'_>> for SpotRow {
@@ -2842,6 +4680,7 @@ impl TryFrom<SpotWireRow<'_>> for SpotRow {
             pct_change_5m: row.f11.to_f64("f11")?,
             pct_change_60d: row.f24.to_f64("f24")?,
             ytd_pct_change: row.f25.to_f64("f25")?,
+            listing_date: row.f26.to_compact_date32("f26")?,
             current_volume: row.f30.to_f64("f30")?,
             bid_one: row.f31.to_f64("f31")?,
             ask_one: row.f32.to_f64("f32")?,
@@ -2867,6 +4706,11 @@ impl TryFrom<SpotWireRow<'_>> for SpotRow {
             falling_count: row.f136.to_i64("f136")?,
             leading_stock: optional_text(&row.f107, "f107")?.map(str::to_owned),
             leading_stock_pct_change: row.f140.to_f64("f140")?,
+            b_symbol: optional_text(&row.f201, "f201")?.map(str::to_owned),
+            b_name: optional_text(&row.f203, "f203")?.map(str::to_owned),
+            a_latest_price: row.f196.to_f64("f196")?,
+            a_pct_change: row.f197.to_f64("f197")?,
+            price_ratio: row.f199.to_f64("f199")?,
         })
     }
 }
@@ -3181,6 +5025,20 @@ fn name_value_capacity(rows: &[SpotRow]) -> usize {
     rows.iter().map(|row| row.name.len()).sum()
 }
 
+fn b_symbol_value_capacity(rows: &[SpotRow]) -> usize {
+    rows.iter()
+        .filter_map(|row| row.b_symbol.as_deref())
+        .map(str::len)
+        .sum()
+}
+
+fn b_name_value_capacity(rows: &[SpotRow]) -> usize {
+    rows.iter()
+        .filter_map(|row| row.b_name.as_deref())
+        .map(str::len)
+        .sum()
+}
+
 fn leading_stock_value_capacity(rows: &[SpotRow]) -> usize {
     rows.iter()
         .filter_map(|row| row.leading_stock.as_deref())
@@ -3191,18 +5049,28 @@ fn leading_stock_value_capacity(rows: &[SpotRow]) -> usize {
 fn clist_request(spec: ClistRequestSpec<'_>, page: u32, page_size: u16) -> Result<Request> {
     let url = reqwest::Url::parse(spec.url)
         .map_err(|err| Error::new(ErrorKind::InvalidRequest, err.to_string()))?;
-    let mut request = Request::get(url).with_query_pairs([
-        ("pn", page.to_string()),
-        ("pz", page_size.to_string()),
-        ("po", "1".to_owned()),
-        ("np", "1".to_owned()),
-        ("ut", EASTMONEY_CLIST_UT.to_owned()),
-        ("fltt", "2".to_owned()),
-        ("invt", "2".to_owned()),
-        ("fid", spec.fid.to_owned()),
-        ("fs", spec.fs.to_owned()),
-        ("fields", spec.fields.to_owned()),
-    ]);
+    let mut request = Request::get(url)
+        .with_header_pairs([
+            ("Accept", EASTMONEY_ACCEPT),
+            ("Accept-Language", EASTMONEY_ACCEPT_LANGUAGE),
+            ("Connection", "close"),
+            ("Referer", EASTMONEY_REFERER),
+            ("User-Agent", EASTMONEY_USER_AGENT),
+        ])
+        .with_query_pairs([
+            ("pn", page.to_string()),
+            ("pz", page_size.to_string()),
+            ("po", "1".to_owned()),
+            ("np", "1".to_owned()),
+            ("fltt", spec.fltt.to_owned()),
+            ("invt", "2".to_owned()),
+            ("fid", spec.fid.to_owned()),
+            ("fs", spec.fs.to_owned()),
+            ("fields", spec.fields.to_owned()),
+        ]);
+    if let Some(ut) = spec.ut {
+        request = request.with_query("ut", ut);
+    }
     for (key, value) in spec.extra_query {
         request = request.with_query(*key, *value);
     }
@@ -3212,6 +5080,13 @@ fn clist_request(spec: ClistRequestSpec<'_>, page: u32, page_size: u16) -> Resul
 fn append_optional_f64(builder: &mut Float64Builder, value: Option<f64>) {
     match value {
         Some(value) => builder.append_value(value),
+        None => builder.append_null(),
+    }
+}
+
+fn append_optional_scaled_f64(builder: &mut Float64Builder, value: Option<f64>, scale: f64) {
+    match value {
+        Some(value) => builder.append_value(value / scale),
         None => builder.append_null(),
     }
 }
@@ -3242,6 +5117,10 @@ fn append_optional_string(builder: &mut StringBuilder, value: Option<&str>) {
         Some(value) => builder.append_value(value),
         None => builder.append_null(),
     }
+}
+
+fn required_row_text<'a>(value: Option<&'a str>, name: &str) -> Result<&'a str> {
+    value.ok_or_else(|| Error::new(ErrorKind::Parse, format!("missing required field {name}")))
 }
 
 #[cfg(test)]
@@ -3325,6 +5204,7 @@ mod tests {
             pct_change_5m: None,
             pct_change_60d: None,
             ytd_pct_change: None,
+            listing_date: None,
             current_volume: None,
             bid_one: None,
             ask_one: None,
@@ -3350,6 +5230,11 @@ mod tests {
             falling_count: None,
             leading_stock: None,
             leading_stock_pct_change: None,
+            b_symbol: None,
+            b_name: None,
+            a_latest_price: None,
+            a_pct_change: None,
+            price_ratio: None,
         }
     }
 
@@ -3410,9 +5295,15 @@ mod tests {
         assert_eq!(StockShASpotEm::descriptor().name, "stock_sh_a_spot_em");
         assert_eq!(StockSzASpotEm::descriptor().name, "stock_sz_a_spot_em");
         assert_eq!(StockBjASpotEm::descriptor().name, "stock_bj_a_spot_em");
+        assert_eq!(StockCyASpotEm::descriptor().name, "stock_cy_a_spot_em");
+        assert_eq!(StockKcASpotEm::descriptor().name, "stock_kc_a_spot_em");
+        assert_eq!(StockZhBSpotEm::descriptor().name, "stock_zh_b_spot_em");
         assert_eq!(StockShASpotEm::schema().id, STOCK_SPOT_SCHEMA.id);
         assert_eq!(StockSzASpotEm::schema().id, STOCK_SPOT_SCHEMA.id);
         assert_eq!(StockBjASpotEm::schema().id, STOCK_SPOT_SCHEMA.id);
+        assert_eq!(StockCyASpotEm::schema().id, STOCK_SPOT_SCHEMA.id);
+        assert_eq!(StockKcASpotEm::schema().id, STOCK_SPOT_SCHEMA.id);
+        assert_eq!(StockZhBSpotEm::schema().id, STOCK_SPOT_SCHEMA.id);
 
         let request = clist_request(
             ClistRequestSpec {
@@ -3420,6 +5311,8 @@ mod tests {
                 fs: STOCK_SZ_A_SPOT_FS,
                 fields: STOCK_SPOT_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: &[],
             },
             3,
@@ -3432,6 +5325,294 @@ mod tests {
                 .query
                 .contains(&("fs".to_owned(), STOCK_SZ_A_SPOT_FS.to_owned()))
         );
+        assert!(
+            request
+                .headers
+                .contains(&("User-Agent".to_owned(), EASTMONEY_USER_AGENT.to_owned()))
+        );
+        assert!(
+            request
+                .headers
+                .contains(&("Connection".to_owned(), "close".to_owned()))
+        );
+
+        let cy_request = clist_request(
+            ClistRequestSpec {
+                url: STOCK_CY_KC_CLIST_URL,
+                fs: STOCK_CY_A_SPOT_FS,
+                fields: STOCK_SPOT_FIELDS,
+                fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            1,
+            100,
+        )?;
+        assert_eq!(cy_request.url.as_str(), STOCK_CY_KC_CLIST_URL);
+        assert!(
+            cy_request
+                .query
+                .contains(&("fs".to_owned(), STOCK_CY_A_SPOT_FS.to_owned()))
+        );
+
+        let b_request = clist_request(
+            ClistRequestSpec {
+                url: STOCK_B_CLIST_URL,
+                fs: STOCK_ZH_B_SPOT_FS,
+                fields: STOCK_SPOT_FIELDS,
+                fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            1,
+            100,
+        )?;
+        assert_eq!(b_request.url.as_str(), STOCK_B_CLIST_URL);
+        assert!(
+            b_request
+                .query
+                .contains(&("fs".to_owned(), STOCK_ZH_B_SPOT_FS.to_owned()))
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn parses_new_a_spot_rows_with_listing_date_schema() -> TestResult {
+        let data = StockNewASpotRowsParser {
+            descriptor: STOCK_NEW_A_SPOT_EM_DESCRIPTOR,
+            request_key: "stock_new_a_spot_em:page_size=100".to_owned(),
+        }
+        .parse_rows(vec![
+            SpotRow {
+                latest_price: Some(10.0),
+                listing_date: Some(days_from_civil(2024, 1, 2)),
+                total_market_cap: Some(100_000_000.0),
+                ..spot_row("001234", "NewA", Some(1.5))
+            },
+            SpotRow {
+                latest_price: Some(12.0),
+                listing_date: Some(days_from_civil(2024, 1, 3)),
+                total_market_cap: Some(200_000_000.0),
+                ..spot_row("009999", "NewB", Some(3.0))
+            },
+        ])?;
+
+        assert_eq!(data.num_rows(), 2);
+        assert_eq!(data.schema().fields().len(), 24);
+        assert_eq!(
+            data.schema()
+                .field_with_name("listing_date")?
+                .metadata()
+                .get("sharers.column.alias.view.akshare")
+                .map(String::as_str),
+            Some("上市日期")
+        );
+        let batch = first_batch(&data)?;
+        let symbols = string_array(batch.column(1))?;
+        let listing_dates = date32_array(batch.column(17))?;
+        assert_eq!(symbols.value(0), "009999");
+        assert_eq!(listing_dates.value(0), days_from_civil(2024, 1, 3));
+        Ok(())
+    }
+
+    #[test]
+    fn parses_special_a_spot_rows_with_narrow_schema_and_ordering() -> TestResult {
+        let data = StockSpecialASpotRowsParser {
+            descriptor: STOCK_ZH_A_ST_EM_DESCRIPTOR,
+            request_key: "stock_zh_a_st_em:page_size=100".to_owned(),
+        }
+        .parse_rows(vec![
+            SpotRow {
+                latest_price: Some(4.0),
+                turnover: Some(1.2),
+                pe_ttm: Some(12.0),
+                pb: Some(0.9),
+                ..spot_row("600001", "RiskA", Some(-1.0))
+            },
+            SpotRow {
+                latest_price: Some(5.0),
+                turnover: Some(2.3),
+                pe_ttm: Some(15.0),
+                pb: Some(1.1),
+                ..spot_row("000001", "RiskB", Some(2.0))
+            },
+        ])?;
+
+        assert_eq!(data.num_rows(), 2);
+        assert_eq!(data.schema().fields().len(), 17);
+        assert!(data.schema().field_with_name("total_market_cap").is_err());
+        assert_eq!(
+            data.schema()
+                .field_with_name("rank")?
+                .metadata()
+                .get("sharers.column.alias.view.akshare")
+                .map(String::as_str),
+            Some("序号")
+        );
+        let batch = first_batch(&data)?;
+        let ranks = int64_array(batch.column(0))?;
+        let symbols = string_array(batch.column(1))?;
+        let pct_change = float64_array(batch.column(4))?;
+
+        assert_eq!(ranks.value(0), 1);
+        assert_eq!(symbols.value(0), "000001");
+        assert_eq!(symbols.value(1), "600001");
+        assert_eq!(pct_change.value(0), 2.0);
+        Ok(())
+    }
+
+    #[test]
+    fn parses_ab_comparison_rows_with_akshare_scaling() -> TestResult {
+        let data = StockAbComparisonRowsParser {
+            descriptor: STOCK_ZH_AB_COMPARISON_EM_DESCRIPTOR,
+            request_key: "stock_zh_ab_comparison_em:page_size=100".to_owned(),
+        }
+        .parse_rows(vec![
+            SpotRow {
+                latest_price: Some(234.0),
+                pct_change: Some(123.0),
+                b_symbol: Some("900001".to_owned()),
+                b_name: Some("BName".to_owned()),
+                a_latest_price: Some(1234.0),
+                a_pct_change: Some(-56.0),
+                price_ratio: Some(321.0),
+                ..spot_row("600001", "AName", None)
+            },
+            SpotRow {
+                latest_price: Some(500.0),
+                pct_change: Some(456.0),
+                b_symbol: Some("900002".to_owned()),
+                b_name: Some("BName2".to_owned()),
+                a_latest_price: Some(2000.0),
+                a_pct_change: Some(78.0),
+                price_ratio: Some(654.0),
+                ..spot_row("600002", "AName2", None)
+            },
+        ])?;
+
+        assert_eq!(data.num_rows(), 2);
+        assert_eq!(data.schema().fields().len(), 10);
+        let batch = first_batch(&data)?;
+        let b_symbols = string_array(batch.column(1))?;
+        let b_prices = float64_array(batch.column(3))?;
+        let b_pct_changes = float64_array(batch.column(4))?;
+        let a_prices = float64_array(batch.column(7))?;
+        let ratios = float64_array(batch.column(9))?;
+
+        assert_eq!(b_symbols.value(0), "900002");
+        assert_eq!(b_prices.value(0), 5.0);
+        assert_eq!(b_pct_changes.value(0), 4.56);
+        assert_eq!(a_prices.value(0), 20.0);
+        assert_eq!(ratios.value(0), 6.54);
+        assert_eq!(
+            data.schema()
+                .field_with_name("price_ratio")?
+                .metadata()
+                .get("sharers.column.alias.view.akshare")
+                .map(String::as_str),
+            Some("比价")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn new_a_and_ab_endpoints_use_dedicated_schemas_and_request_params() -> TestResult {
+        assert_eq!(StockNewASpotEm::descriptor().name, "stock_new_a_spot_em");
+        assert_eq!(StockZhAStEm::descriptor().name, "stock_zh_a_st_em");
+        assert_eq!(StockZhAStopEm::descriptor().name, "stock_zh_a_stop_em");
+        assert_eq!(
+            StockZhAbComparisonEm::descriptor().name,
+            "stock_zh_ab_comparison_em"
+        );
+        assert_eq!(StockNewASpotEm::schema().id, STOCK_NEW_A_SPOT_SCHEMA.id);
+        assert_eq!(StockZhAStEm::schema().id, STOCK_SPECIAL_A_SPOT_SCHEMA.id);
+        assert_eq!(StockZhAStopEm::schema().id, STOCK_SPECIAL_A_SPOT_SCHEMA.id);
+        assert_eq!(
+            StockZhAbComparisonEm::schema().id,
+            STOCK_AB_COMPARISON_SCHEMA.id
+        );
+
+        let new_a = clist_request(
+            ClistRequestSpec {
+                url: STOCK_CLIST_URL,
+                fs: STOCK_NEW_A_SPOT_FS,
+                fields: STOCK_NEW_A_SPOT_FIELDS,
+                fid: "f26",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: WBP2U_QUERY,
+            },
+            1,
+            100,
+        )?;
+        assert!(new_a.query.contains(&("fid".to_owned(), "f26".to_owned())));
+        assert!(
+            new_a
+                .query
+                .contains(&("fields".to_owned(), STOCK_NEW_A_SPOT_FIELDS.to_owned()))
+        );
+
+        let st = clist_request(
+            ClistRequestSpec {
+                url: STOCK_SPECIAL_A_CLIST_URL,
+                fs: STOCK_ZH_A_ST_FS,
+                fields: STOCK_SPECIAL_A_FIELDS,
+                fid: "f3",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            1,
+            100,
+        )?;
+        assert_eq!(st.url.as_str(), STOCK_SPECIAL_A_CLIST_URL);
+        assert!(st.query.contains(&("fid".to_owned(), "f3".to_owned())));
+        assert!(
+            st.query
+                .contains(&("fs".to_owned(), STOCK_ZH_A_ST_FS.to_owned()))
+        );
+        assert!(
+            st.query
+                .contains(&("fields".to_owned(), STOCK_SPECIAL_A_FIELDS.to_owned()))
+        );
+
+        let stop = clist_request(
+            ClistRequestSpec {
+                url: STOCK_SPECIAL_A_CLIST_URL,
+                fs: STOCK_ZH_A_STOP_FS,
+                fields: STOCK_SPECIAL_A_FIELDS,
+                fid: "f3",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            1,
+            100,
+        )?;
+        assert!(
+            stop.query
+                .contains(&("fs".to_owned(), STOCK_ZH_A_STOP_FS.to_owned()))
+        );
+
+        let ab = clist_request(
+            ClistRequestSpec {
+                url: STOCK_AB_COMPARISON_CLIST_URL,
+                fs: STOCK_AB_COMPARISON_FS,
+                fields: STOCK_AB_COMPARISON_FIELDS,
+                fid: "f199",
+                fltt: "1",
+                ut: None,
+                extra_query: &[("dect", "1"), ("wbp2u", "|0|0|0|web")],
+            },
+            1,
+            100,
+        )?;
+        assert_eq!(ab.url.as_str(), STOCK_AB_COMPARISON_CLIST_URL);
+        assert!(ab.query.contains(&("fltt".to_owned(), "1".to_owned())));
+        assert!(!ab.query.iter().any(|(key, _)| key == "ut"));
+        assert!(ab.query.contains(&("dect".to_owned(), "1".to_owned())));
         Ok(())
     }
 
@@ -3722,6 +5903,8 @@ mod tests {
                 fs: BOARD_INDUSTRY_FS,
                 fields: BOARD_NAME_FIELDS,
                 fid: "f3",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: &[],
             },
             1,
@@ -3744,6 +5927,8 @@ mod tests {
                 fs: BOARD_CONCEPT_FS,
                 fields: BOARD_NAME_FIELDS,
                 fid: "f12",
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
                 extra_query: &[],
             },
             1,
@@ -3754,6 +5939,121 @@ mod tests {
                 .query
                 .contains(&("fs".to_owned(), BOARD_CONCEPT_FS.to_owned()))
         );
+        assert!(
+            concept
+                .query
+                .contains(&("fid".to_owned(), "f12".to_owned()))
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn parses_board_constituent_rows_with_dedicated_schema() -> TestResult {
+        let data = BoardConstituentRowsParser {
+            descriptor: STOCK_BOARD_INDUSTRY_CONS_EM_DESCRIPTOR,
+            request_key: "stock_board_industry_cons_em:BK1027:page_size=100".to_owned(),
+        }
+        .parse_rows(vec![
+            SpotRow {
+                latest_price: Some(10.0),
+                pct_change: Some(2.0),
+                change: Some(0.2),
+                volume: Some(1000),
+                amount: Some(10_000.0),
+                amplitude: Some(3.0),
+                high: Some(10.5),
+                low: Some(9.8),
+                open: Some(10.1),
+                previous_close: Some(9.8),
+                turnover: Some(1.2),
+                pe_ttm: Some(12.3),
+                pb: Some(1.5),
+                ..spot_row("000001", "StockA", None)
+            },
+            SpotRow {
+                latest_price: Some(12.0),
+                pct_change: Some(-1.0),
+                ..spot_row("000002", "StockB", None)
+            },
+        ])?;
+
+        assert_eq!(data.num_rows(), 2);
+        assert_eq!(data.schema().fields().len(), 16);
+        assert_eq!(
+            data.schema()
+                .field_with_name("rank")?
+                .metadata()
+                .get("sharers.column.alias.view.akshare")
+                .map(String::as_str),
+            Some("序号")
+        );
+        let batch = first_batch(&data)?;
+        let ranks = int64_array(batch.column(0))?;
+        let symbols = string_array(batch.column(1))?;
+        let pct_change = float64_array(batch.column(4))?;
+
+        assert_eq!(ranks.value(0), 1);
+        assert_eq!(symbols.value(0), "000001");
+        assert_eq!(symbols.value(1), "000002");
+        assert_eq!(pct_change.value(0), 2.0);
+        Ok(())
+    }
+
+    #[test]
+    fn board_constituent_endpoints_share_schema_and_request_shape() -> TestResult {
+        assert_eq!(
+            StockBoardIndustryConsEm::descriptor().name,
+            "stock_board_industry_cons_em"
+        );
+        assert_eq!(
+            StockBoardConceptConsEm::descriptor().name,
+            "stock_board_concept_cons_em"
+        );
+        assert_eq!(StockBoardIndustryConsEm::schema().id, BOARD_CONS_SCHEMA.id);
+        assert_eq!(StockBoardConceptConsEm::schema().id, BOARD_CONS_SCHEMA.id);
+        assert!(is_board_code("BK1027"));
+        assert!(!is_board_code("小金属"));
+
+        let fs = "b:BK1027 f:!50";
+        let industry = clist_request(
+            ClistRequestSpec {
+                url: BOARD_CONS_CLIST_URL,
+                fs,
+                fields: BOARD_CONS_FIELDS,
+                fid: BoardSourceKind::Industry.constituent_fid(),
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            1,
+            100,
+        )?;
+        assert_eq!(industry.url.as_str(), BOARD_CONS_CLIST_URL);
+        assert!(industry.query.contains(&("fs".to_owned(), fs.to_owned())));
+        assert!(
+            industry
+                .headers
+                .contains(&("Referer".to_owned(), EASTMONEY_REFERER.to_owned()))
+        );
+        assert!(
+            industry
+                .query
+                .contains(&("fid".to_owned(), "f3".to_owned()))
+        );
+
+        let concept = clist_request(
+            ClistRequestSpec {
+                url: BOARD_CONS_CLIST_URL,
+                fs,
+                fields: BOARD_CONS_FIELDS,
+                fid: BoardSourceKind::Concept.constituent_fid(),
+                fltt: "2",
+                ut: Some(EASTMONEY_CLIST_UT),
+                extra_query: &[],
+            },
+            1,
+            100,
+        )?;
         assert!(
             concept
                 .query
