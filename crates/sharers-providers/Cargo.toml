@@ -1,0 +1,25 @@
+[package]
+name = "sharers-providers"
+description = "HTTP transport and provider implementations for Sharers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+bytes.workspace = true
+lexical-core.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sharers-arrow.workspace = true
+sharers-core.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

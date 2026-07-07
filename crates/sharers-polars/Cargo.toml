@@ -1,0 +1,23 @@
+[package]
+name = "sharers-polars"
+description = "Polars integration for Sharers Arrow datasets."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+arrow-array.workspace = true
+arrow-schema.workspace = true
+chrono.workspace = true
+sharers-arrow.workspace = true
+sharers-core.workspace = true
+polars.workspace = true
+
+[lints]
+workspace = true

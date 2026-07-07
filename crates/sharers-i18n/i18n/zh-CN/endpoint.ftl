@@ -1,0 +1,27 @@
+# Eastmoney historical K-line endpoints.
+endpoint-stock-zh-a-hist-title = 沪深京 A 股历史行情
+endpoint-stock-zh-a-hist-description = 东方财富 A 股日线、周线或月线行情。
+endpoint-fund-etf-hist-em-title = ETF 历史行情
+endpoint-fund-etf-hist-em-description = 东方财富 ETF 日线、周线或月线行情。
+endpoint-stock-zh-index-daily-em-title = 股票指数日线行情
+endpoint-stock-zh-index-daily-em-description = 东方财富股票指数日频 OHLCV 行情。
+endpoint-stock-zh-a-hist-min-em-title = 沪深京 A 股分钟行情
+endpoint-stock-zh-a-hist-min-em-description = 东方财富 A 股 5、15、30 或 60 分钟 OHLCV 行情。
+endpoint-stock-zh-a-spot-em-title = 沪深京 A 股实时行情
+endpoint-stock-zh-a-spot-em-description = 东方财富沪深京 A 股实时行情表。
+endpoint-stock-sh-a-spot-em-title = 沪 A 股实时行情
+endpoint-stock-sh-a-spot-em-description = 东方财富沪 A 股实时行情表。
+endpoint-stock-sz-a-spot-em-title = 深 A 股实时行情
+endpoint-stock-sz-a-spot-em-description = 东方财富深 A 股实时行情表。
+endpoint-stock-bj-a-spot-em-title = 京 A 股实时行情
+endpoint-stock-bj-a-spot-em-description = 东方财富京 A 股实时行情表。
+endpoint-stock-zh-index-spot-em-title = 沪深京指数实时行情
+endpoint-stock-zh-index-spot-em-description = 东方财富沪深京指数分类实时行情表。
+endpoint-fund-lof-spot-em-title = LOF 实时行情
+endpoint-fund-lof-spot-em-description = 东方财富 LOF 基金实时行情表。
+endpoint-fund-etf-spot-em-title = ETF 实时行情
+endpoint-fund-etf-spot-em-description = 东方财富 ETF 基金实时行情表。
+endpoint-stock-board-industry-name-em-title = 行业板块实时概览
+endpoint-stock-board-industry-name-em-description = 东方财富沪深行业板块实时概览表。
+endpoint-stock-board-concept-name-em-title = 概念板块实时概览
+endpoint-stock-board-concept-name-em-description = 东方财富沪深京概念板块实时概览表。

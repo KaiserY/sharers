@@ -1,0 +1,22 @@
+[package]
+name = "sharers-arrow"
+description = "Arrow-backed data structures and schema conversion for Sharers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+arrow-array.workspace = true
+arrow-buffer.workspace = true
+arrow-schema.workspace = true
+sharers-core.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

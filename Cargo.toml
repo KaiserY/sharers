@@ -1,0 +1,65 @@
+[workspace]
+members = [
+  "crates/sharers",
+  "crates/sharers-arrow",
+  "crates/sharers-core",
+  "crates/sharers-derive",
+  "crates/sharers-i18n",
+  "crates/sharers-polars",
+  "crates/sharers-providers",
+  "xtask",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kazeno/sharers"
+homepage = "https://github.com/kazeno/sharers"
+readme = "README.md"
+keywords = ["finance", "arrow", "polars", "market-data"]
+categories = ["api-bindings", "science", "data-structures"]
+
+[workspace.dependencies]
+arrow-array = "59"
+arrow-buffer = "59"
+arrow-schema = "59"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+darling = "0.21"
+lexical-core = { version = "1", default-features = false, features = ["parse-floats", "parse-integers"] }
+polars = { version = "0.54", default-features = false }
+proc-macro-crate = "3"
+proc-macro2 = "1"
+quote = "1"
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls", "webpki-roots"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+syn = { version = "2", features = ["full"] }
+thiserror = "2"
+tokio = { version = "1", default-features = false, features = ["macros", "rt-multi-thread"] }
+url = { version = "2", features = ["serde"] }
+
+sharers-arrow = { path = "crates/sharers-arrow", version = "0.1.0" }
+sharers-core = { path = "crates/sharers-core", version = "0.1.0" }
+sharers-derive = { path = "crates/sharers-derive", version = "0.1.0" }
+sharers-i18n = { path = "crates/sharers-i18n", version = "0.1.0" }
+sharers-polars = { path = "crates/sharers-polars", version = "0.1.0" }
+sharers-providers = { path = "crates/sharers-providers", version = "0.1.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+large_enum_variant = "warn"
+large_futures = "warn"

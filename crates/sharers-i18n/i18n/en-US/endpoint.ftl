@@ -1,0 +1,27 @@
+# Eastmoney historical K-line endpoints.
+endpoint-stock-zh-a-hist-title = China A-share historical K-line
+endpoint-stock-zh-a-hist-description = Eastmoney daily, weekly, or monthly A-share OHLCV data.
+endpoint-fund-etf-hist-em-title = China ETF historical K-line
+endpoint-fund-etf-hist-em-description = Eastmoney daily, weekly, or monthly ETF OHLCV data.
+endpoint-stock-zh-index-daily-em-title = China stock index daily K-line
+endpoint-stock-zh-index-daily-em-description = Eastmoney daily stock index OHLCV data.
+endpoint-stock-zh-a-hist-min-em-title = China A-share minute K-line
+endpoint-stock-zh-a-hist-min-em-description = Eastmoney 5, 15, 30, or 60-minute A-share OHLCV data.
+endpoint-stock-zh-a-spot-em-title = China A-share realtime spot quotes
+endpoint-stock-zh-a-spot-em-description = Eastmoney realtime spot quote table for Shanghai, Shenzhen, and Beijing A-shares.
+endpoint-stock-sh-a-spot-em-title = Shanghai A-share realtime spot quotes
+endpoint-stock-sh-a-spot-em-description = Eastmoney realtime spot quote table for Shanghai A-shares.
+endpoint-stock-sz-a-spot-em-title = Shenzhen A-share realtime spot quotes
+endpoint-stock-sz-a-spot-em-description = Eastmoney realtime spot quote table for Shenzhen A-shares.
+endpoint-stock-bj-a-spot-em-title = Beijing A-share realtime spot quotes
+endpoint-stock-bj-a-spot-em-description = Eastmoney realtime spot quote table for Beijing A-shares.
+endpoint-stock-zh-index-spot-em-title = China index realtime spot quotes
+endpoint-stock-zh-index-spot-em-description = Eastmoney realtime spot quote table for selected China index categories.
+endpoint-fund-lof-spot-em-title = LOF realtime spot quotes
+endpoint-fund-lof-spot-em-description = Eastmoney realtime spot quote table for LOF funds.
+endpoint-fund-etf-spot-em-title = ETF realtime spot quotes
+endpoint-fund-etf-spot-em-description = Eastmoney realtime spot quote table for ETF funds.
+endpoint-stock-board-industry-name-em-title = China industry board realtime summaries
+endpoint-stock-board-industry-name-em-description = Eastmoney realtime summary table for China A-share industry boards.
+endpoint-stock-board-concept-name-em-title = China concept board realtime summaries
+endpoint-stock-board-concept-name-em-description = Eastmoney realtime summary table for China A-share concept boards.

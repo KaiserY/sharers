@@ -1,0 +1,31 @@
+[package]
+name = "sharers"
+description = "Arrow-native Rust financial data interface library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/sharers"
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = ["http"]
+http = ["dep:sharers-providers"]
+polars = ["dep:sharers-polars"]
+derive = ["dep:sharers-derive"]
+i18n = ["dep:sharers-i18n"]
+
+[dependencies]
+sharers-arrow.workspace = true
+sharers-core.workspace = true
+sharers-derive = { workspace = true, optional = true }
+sharers-i18n = { workspace = true, optional = true }
+sharers-polars = { workspace = true, optional = true }
+sharers-providers = { workspace = true, optional = true }
+
+[lints]
+workspace = true
