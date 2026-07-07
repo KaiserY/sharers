@@ -23,9 +23,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_decimal_float_and_integer() {
-        assert_eq!(parse_f64("12.34", "value").unwrap(), 12.34);
-        assert_eq!(parse_i64("-1234", "value").unwrap(), -1234);
+    fn parses_decimal_float_and_integer() -> Result<()> {
+        assert_eq!(parse_f64("12.34", "value")?, 12.34);
+        assert_eq!(parse_i64("-1234", "value")?, -1234);
+        Ok(())
     }
 
     #[test]

@@ -232,8 +232,10 @@ mod tests {
 
     use super::*;
 
+    type TestResult = std::result::Result<(), Box<dyn std::error::Error>>;
+
     #[test]
-    fn consumes_dataset_into_arrow_parts_without_copying_batches() {
+    fn consumes_dataset_into_arrow_parts_without_copying_batches() -> TestResult {
         let schema = Arc::new(Schema::new(vec![Field::new(
             "close",
             DataType::Float64,
@@ -242,18 +244,18 @@ mod tests {
         let batch = RecordBatch::try_new(
             schema.clone(),
             vec![Arc::new(Float64Array::from(vec![10.2]))],
-        )
-        .unwrap();
+        )?;
         let original_column = Arc::clone(batch.column(0));
-        let data = DataSet::new(schema, vec![batch]).unwrap();
+        let data = DataSet::new(schema, vec![batch])?;
 
         let (_descriptor, _schema, batches) = data.into_parts();
 
         assert!(Arc::ptr_eq(&original_column, batches[0].column(0)));
+        Ok(())
     }
 
     #[test]
-    fn rejects_batch_schema_mismatch() {
+    fn rejects_batch_schema_mismatch() -> TestResult {
         let dataset_schema = Arc::new(Schema::new(vec![Field::new(
             "close",
             DataType::Float64,
@@ -265,12 +267,12 @@ mod tests {
             true,
         )]));
         let batch =
-            RecordBatch::try_new(batch_schema, vec![Arc::new(Float64Array::from(vec![10.2]))])
-                .unwrap();
+            RecordBatch::try_new(batch_schema, vec![Arc::new(Float64Array::from(vec![10.2]))])?;
 
         assert!(matches!(
             DataSet::new(dataset_schema, vec![batch]),
             Err(DataSetError::SchemaMismatch { batch_index: 0 })
         ));
+        Ok(())
     }
 }

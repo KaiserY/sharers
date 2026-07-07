@@ -255,11 +255,13 @@ mod tests {
 
     const AKSHARE_VIEW: ViewId = ViewId::new("akshare");
 
-    #[test]
-    fn converts_dataset_to_polars_with_canonical_names() {
-        let dataset = sample_dataset();
+    type TestResult<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
 
-        let frame = dataset.to_polars().unwrap();
+    #[test]
+    fn converts_dataset_to_polars_with_canonical_names() -> TestResult {
+        let dataset = sample_dataset()?;
+
+        let frame = dataset.to_polars()?;
 
         assert_eq!(frame.height(), 1);
         assert_eq!(
@@ -270,20 +272,17 @@ mod tests {
                 .collect::<Vec<_>>(),
             vec!["date", "symbol", "close", "volume"]
         );
-        assert_eq!(cell_string(&frame, "date"), "2024-01-02");
-        assert_eq!(
-            frame.column("close").unwrap().get(0).unwrap().to_string(),
-            "10.2"
-        );
+        assert_eq!(cell_string(&frame, "date")?, "2024-01-02");
+        assert_eq!(frame.column("close")?.get(0)?.to_string(), "10.2");
+        Ok(())
     }
 
     #[test]
-    fn converts_dataset_to_polars_with_view_aliases() {
-        let dataset = sample_dataset();
+    fn converts_dataset_to_polars_with_view_aliases() -> TestResult {
+        let dataset = sample_dataset()?;
 
-        let frame = dataset
-            .to_polars_with_options(PolarsExportOptions::view_aliases(AKSHARE_VIEW))
-            .unwrap();
+        let frame =
+            dataset.to_polars_with_options(PolarsExportOptions::view_aliases(AKSHARE_VIEW))?;
 
         assert_eq!(
             frame
@@ -293,11 +292,12 @@ mod tests {
                 .collect::<Vec<_>>(),
             vec!["日期", "股票代码", "收盘", "成交量"]
         );
-        assert_eq!(cell_string(&frame, "日期"), "2024-01-02");
+        assert_eq!(cell_string(&frame, "日期")?, "2024-01-02");
+        Ok(())
     }
 
     #[test]
-    fn converts_timestamp_millis_to_polars_string_for_compatibility() {
+    fn converts_timestamp_millis_to_polars_string_for_compatibility() -> TestResult {
         let schema = Arc::new(Schema::new(vec![field_with_alias(
             "time",
             DataType::Timestamp(arrow_schema::TimeUnit::Millisecond, None),
@@ -308,18 +308,17 @@ mod tests {
             vec![Arc::new(TimestampMillisecondArray::from(vec![
                 1_704_188_100_000_i64,
             ]))],
-        )
-        .unwrap();
-        let dataset = DataSet::new(schema, vec![batch]).unwrap();
+        )?;
+        let dataset = DataSet::new(schema, vec![batch])?;
 
-        let frame = dataset
-            .to_polars_with_options(PolarsExportOptions::view_aliases(AKSHARE_VIEW))
-            .unwrap();
+        let frame =
+            dataset.to_polars_with_options(PolarsExportOptions::view_aliases(AKSHARE_VIEW))?;
 
-        assert_eq!(cell_string(&frame, "时间"), "2024-01-02 09:35:00");
+        assert_eq!(cell_string(&frame, "时间")?, "2024-01-02 09:35:00");
+        Ok(())
     }
 
-    fn sample_dataset() -> DataSet {
+    fn sample_dataset() -> TestResult<DataSet> {
         let schema = Arc::new(Schema::new(vec![
             field_with_alias("date", DataType::Date32, "日期"),
             field_with_alias("symbol", DataType::Utf8, "股票代码"),
@@ -334,10 +333,9 @@ mod tests {
                 Arc::new(Float64Array::from(vec![10.2])),
                 Arc::new(Int64Array::from(vec![123_i64])),
             ],
-        )
-        .unwrap();
+        )?;
 
-        DataSet::new(schema, vec![batch]).unwrap()
+        Ok(DataSet::new(schema, vec![batch])?)
     }
 
     fn field_with_alias(name: &'static str, dtype: DataType, alias: &'static str) -> Field {
@@ -347,11 +345,11 @@ mod tests {
         )]))
     }
 
-    fn cell_string(frame: &DataFrame, column: &str) -> String {
-        match frame.column(column).unwrap().get(0).unwrap() {
+    fn cell_string(frame: &DataFrame, column: &str) -> TestResult<String> {
+        Ok(match frame.column(column)?.get(0)? {
             AnyValue::String(value) => value.to_owned(),
             AnyValue::StringOwned(value) => value.to_string(),
             value => value.to_string(),
-        }
+        })
     }
 }

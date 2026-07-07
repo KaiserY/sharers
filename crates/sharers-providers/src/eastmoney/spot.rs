@@ -2,7 +2,6 @@
 
 use std::{
     cmp::Ordering,
-    future::Future,
     marker::PhantomData,
     sync::{Arc, OnceLock},
 };
@@ -1428,28 +1427,26 @@ macro_rules! define_stock_spot_endpoint {
             type Body = SourcePayload;
             type Output = DataSet;
 
-            fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+            async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
             where
                 Self: Sync,
                 T: Transport<Body = Self::Body> + Send + Sync,
             {
-                async move {
-                    self.validate()?;
-                    fetch_spot_pages(
-                        transport,
-                        $descriptor,
-                        self.cache_key(),
-                        ClistRequestSpec {
-                            url: STOCK_CLIST_URL,
-                            fs: $fs,
-                            fields: STOCK_SPOT_FIELDS,
-                            fid: "f12",
-                            extra_query: &[],
-                        },
-                        self.page_size,
-                    )
-                    .await
-                }
+                self.validate()?;
+                fetch_spot_pages(
+                    transport,
+                    $descriptor,
+                    self.cache_key(),
+                    ClistRequestSpec {
+                        url: STOCK_CLIST_URL,
+                        fs: $fs,
+                        fields: STOCK_SPOT_FIELDS,
+                        fid: "f12",
+                        extra_query: &[],
+                    },
+                    self.page_size,
+                )
+                .await
             }
         }
     };
@@ -1714,22 +1711,20 @@ impl Endpoint for StockZhIndexSpotEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            self.validate()?;
-            let rows =
-                fetch_clist_rows(transport, self.category.request_spec(), self.page_size).await?;
-            IndexSpotRowsParser {
-                descriptor: STOCK_ZH_INDEX_SPOT_EM_DESCRIPTOR,
-                request_key: self.cache_key(),
-                ordering: self.category.ordering(),
-            }
-            .parse_rows(rows)
+        self.validate()?;
+        let rows =
+            fetch_clist_rows(transport, self.category.request_spec(), self.page_size).await?;
+        IndexSpotRowsParser {
+            descriptor: STOCK_ZH_INDEX_SPOT_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
+            ordering: self.category.ordering(),
         }
+        .parse_rows(rows)
     }
 }
 
@@ -1793,31 +1788,29 @@ impl Endpoint for FundLofSpotEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            self.validate()?;
-            let rows = fetch_clist_rows(
-                transport,
-                ClistRequestSpec {
-                    url: FUND_LOF_CLIST_URL,
-                    fs: FUND_LOF_SPOT_FS,
-                    fields: FUND_LOF_SPOT_FIELDS,
-                    fid: "f3",
-                    extra_query: WBP2U_QUERY,
-                },
-                self.page_size,
-            )
-            .await?;
-            FundLofSpotRowsParser {
-                descriptor: FUND_LOF_SPOT_EM_DESCRIPTOR,
-                request_key: self.cache_key(),
-            }
-            .parse_rows(rows)
+        self.validate()?;
+        let rows = fetch_clist_rows(
+            transport,
+            ClistRequestSpec {
+                url: FUND_LOF_CLIST_URL,
+                fs: FUND_LOF_SPOT_FS,
+                fields: FUND_LOF_SPOT_FIELDS,
+                fid: "f3",
+                extra_query: WBP2U_QUERY,
+            },
+            self.page_size,
+        )
+        .await?;
+        FundLofSpotRowsParser {
+            descriptor: FUND_LOF_SPOT_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
         }
+        .parse_rows(rows)
     }
 }
 
@@ -1881,31 +1874,29 @@ impl Endpoint for FundEtfSpotEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            self.validate()?;
-            let rows = fetch_clist_rows(
-                transport,
-                ClistRequestSpec {
-                    url: FUND_ETF_CLIST_URL,
-                    fs: FUND_ETF_SPOT_FS,
-                    fields: FUND_ETF_SPOT_FIELDS,
-                    fid: "f12",
-                    extra_query: WBP2U_QUERY,
-                },
-                self.page_size,
-            )
-            .await?;
-            FundEtfSpotRowsParser {
-                descriptor: FUND_ETF_SPOT_EM_DESCRIPTOR,
-                request_key: self.cache_key(),
-            }
-            .parse_rows(rows)
+        self.validate()?;
+        let rows = fetch_clist_rows(
+            transport,
+            ClistRequestSpec {
+                url: FUND_ETF_CLIST_URL,
+                fs: FUND_ETF_SPOT_FS,
+                fields: FUND_ETF_SPOT_FIELDS,
+                fid: "f12",
+                extra_query: WBP2U_QUERY,
+            },
+            self.page_size,
+        )
+        .await?;
+        FundEtfSpotRowsParser {
+            descriptor: FUND_ETF_SPOT_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
         }
+        .parse_rows(rows)
     }
 }
 
@@ -1969,28 +1960,26 @@ impl Endpoint for StockBoardIndustryNameEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            self.validate()?;
-            fetch_board_name_pages(
-                transport,
-                STOCK_BOARD_INDUSTRY_NAME_EM_DESCRIPTOR,
-                self.cache_key(),
-                ClistRequestSpec {
-                    url: BOARD_INDUSTRY_CLIST_URL,
-                    fs: BOARD_INDUSTRY_FS,
-                    fields: BOARD_NAME_FIELDS,
-                    fid: "f3",
-                    extra_query: &[],
-                },
-                self.page_size,
-            )
-            .await
-        }
+        self.validate()?;
+        fetch_board_name_pages(
+            transport,
+            STOCK_BOARD_INDUSTRY_NAME_EM_DESCRIPTOR,
+            self.cache_key(),
+            ClistRequestSpec {
+                url: BOARD_INDUSTRY_CLIST_URL,
+                fs: BOARD_INDUSTRY_FS,
+                fields: BOARD_NAME_FIELDS,
+                fid: "f3",
+                extra_query: &[],
+            },
+            self.page_size,
+        )
+        .await
     }
 }
 
@@ -2054,28 +2043,26 @@ impl Endpoint for StockBoardConceptNameEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            self.validate()?;
-            fetch_board_name_pages(
-                transport,
-                STOCK_BOARD_CONCEPT_NAME_EM_DESCRIPTOR,
-                self.cache_key(),
-                ClistRequestSpec {
-                    url: BOARD_CONCEPT_CLIST_URL,
-                    fs: BOARD_CONCEPT_FS,
-                    fields: BOARD_NAME_FIELDS,
-                    fid: "f12",
-                    extra_query: &[],
-                },
-                self.page_size,
-            )
-            .await
-        }
+        self.validate()?;
+        fetch_board_name_pages(
+            transport,
+            STOCK_BOARD_CONCEPT_NAME_EM_DESCRIPTOR,
+            self.cache_key(),
+            ClistRequestSpec {
+                url: BOARD_CONCEPT_CLIST_URL,
+                fs: BOARD_CONCEPT_FS,
+                fields: BOARD_NAME_FIELDS,
+                fid: "f12",
+                extra_query: &[],
+            },
+            self.page_size,
+        )
+        .await
     }
 }
 
@@ -3261,11 +3248,58 @@ fn append_optional_string(builder: &mut StringBuilder, value: Option<&str>) {
 mod tests {
     use bytes::Bytes;
     use sharers_arrow::{
-        Array, Date32Array, Float64Array, Int64Array, StringArray, TimestampMillisecondArray,
+        Array, ArrayRef, Date32Array, Float64Array, Int64Array, RecordBatch, StringArray,
+        TimestampMillisecondArray,
     };
     use sharers_core::ResponseMeta;
 
     use super::*;
+
+    type TestResult<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
+
+    fn missing(message: &'static str) -> Box<dyn std::error::Error> {
+        std::io::Error::other(message).into()
+    }
+
+    fn first_batch(data: &DataSet) -> TestResult<&RecordBatch> {
+        data.first_batch()
+            .ok_or_else(|| missing("missing first record batch"))
+    }
+
+    fn string_array(array: &ArrayRef) -> TestResult<&StringArray> {
+        array
+            .as_any()
+            .downcast_ref::<StringArray>()
+            .ok_or_else(|| missing("expected StringArray"))
+    }
+
+    fn int64_array(array: &ArrayRef) -> TestResult<&Int64Array> {
+        array
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .ok_or_else(|| missing("expected Int64Array"))
+    }
+
+    fn float64_array(array: &ArrayRef) -> TestResult<&Float64Array> {
+        array
+            .as_any()
+            .downcast_ref::<Float64Array>()
+            .ok_or_else(|| missing("expected Float64Array"))
+    }
+
+    fn date32_array(array: &ArrayRef) -> TestResult<&Date32Array> {
+        array
+            .as_any()
+            .downcast_ref::<Date32Array>()
+            .ok_or_else(|| missing("expected Date32Array"))
+    }
+
+    fn timestamp_millis_array(array: &ArrayRef) -> TestResult<&TimestampMillisecondArray> {
+        array
+            .as_any()
+            .downcast_ref::<TimestampMillisecondArray>()
+            .ok_or_else(|| missing("expected TimestampMillisecondArray"))
+    }
 
     fn spot_row(symbol: &str, name: &str, pct_change: Option<f64>) -> SpotRow {
         SpotRow {
@@ -3320,7 +3354,7 @@ mod tests {
     }
 
     #[test]
-    fn parses_stock_spot_page_into_akshare_sorted_arrow_columns() {
+    fn parses_stock_spot_page_into_akshare_sorted_arrow_columns() -> TestResult {
         let payload = SourcePayload {
             body: Bytes::from_static(
                 br#"{"data":{"total":3,"diff":[{"f2":10.2,"f3":-1.5,"f4":-0.15,"f5":1200,"f6":12240.0,"f7":2.1,"f8":1.2,"f9":12.3,"f10":0.8,"f11":-0.2,"f12":"000001","f14":"PingAn","f15":10.5,"f16":10.0,"f17":10.3,"f18":10.35,"f20":1000000.0,"f21":900000.0,"f22":0.1,"f23":0.9,"f24":3.2,"f25":4.5},{"f2":8.8,"f3":2.5,"f4":0.22,"f5":2000,"f6":17600.0,"f7":3.0,"f8":2.0,"f9":"-","f10":1.1,"f11":0.5,"f12":"000002","f14":"VankeA","f15":9.0,"f16":8.6,"f17":8.7,"f18":8.58,"f20":2000000.0,"f21":1800000.0,"f22":0.3,"f23":1.2,"f24":-1.0,"f25":2.0},{"f2":"-","f3":0.0,"f4":0.0,"f5":"-","f6":null,"f7":"-","f8":"-","f9":"-","f10":"-","f11":"-","f12":"600000","f14":"SpdBank","f15":"-","f16":"-","f17":"-","f18":"-","f20":"-","f21":"-","f22":"-","f23":"-","f24":"-","f25":"-"}]}}"#,
@@ -3331,36 +3365,19 @@ mod tests {
             },
         };
 
-        let page = SpotPageParser.parse(&payload).unwrap();
+        let page = SpotPageParser.parse(&payload)?;
         let data = SpotRowsParser {
             descriptor: STOCK_ZH_A_SPOT_EM_DESCRIPTOR,
             request_key: "stock_zh_a_spot_em:page_size=100".to_owned(),
         }
-        .parse_rows(page.rows)
-        .unwrap();
+        .parse_rows(page.rows)?;
 
         assert_eq!(data.num_rows(), 3);
-        let batch = data.first_batch().unwrap();
-        let ranks = batch
-            .column(0)
-            .as_any()
-            .downcast_ref::<Int64Array>()
-            .unwrap();
-        let symbols = batch
-            .column(1)
-            .as_any()
-            .downcast_ref::<StringArray>()
-            .unwrap();
-        let pct_change = batch
-            .column(4)
-            .as_any()
-            .downcast_ref::<Float64Array>()
-            .unwrap();
-        let pe_ttm = batch
-            .column(15)
-            .as_any()
-            .downcast_ref::<Float64Array>()
-            .unwrap();
+        let batch = first_batch(&data)?;
+        let ranks = int64_array(batch.column(0))?;
+        let symbols = string_array(batch.column(1))?;
+        let pct_change = float64_array(batch.column(4))?;
+        let pe_ttm = float64_array(batch.column(15))?;
 
         assert_eq!(ranks.value(0), 1);
         assert_eq!(symbols.value(0), "000002");
@@ -3370,13 +3387,13 @@ mod tests {
         assert!(pe_ttm.is_null(0));
         assert_eq!(
             data.schema()
-                .field_with_name("latest_price")
-                .unwrap()
+                .field_with_name("latest_price")?
                 .metadata()
                 .get("sharers.column.alias.view.akshare")
                 .map(String::as_str),
             Some("最新价")
         );
+        Ok(())
     }
 
     #[test]
@@ -3388,7 +3405,7 @@ mod tests {
     }
 
     #[test]
-    fn stock_spot_endpoint_variants_share_schema_and_use_distinct_filters() {
+    fn stock_spot_endpoint_variants_share_schema_and_use_distinct_filters() -> TestResult {
         assert_eq!(StockZhASpotEm::descriptor().name, "stock_zh_a_spot_em");
         assert_eq!(StockShASpotEm::descriptor().name, "stock_sh_a_spot_em");
         assert_eq!(StockSzASpotEm::descriptor().name, "stock_sz_a_spot_em");
@@ -3407,8 +3424,7 @@ mod tests {
             },
             3,
             50,
-        )
-        .unwrap();
+        )?;
         assert!(request.query.contains(&("pn".to_owned(), "3".to_owned())));
         assert!(request.query.contains(&("pz".to_owned(), "50".to_owned())));
         assert!(
@@ -3416,10 +3432,11 @@ mod tests {
                 .query
                 .contains(&("fs".to_owned(), STOCK_SZ_A_SPOT_FS.to_owned()))
         );
+        Ok(())
     }
 
     #[test]
-    fn parses_fund_lof_spot_rows_without_rank_column() {
+    fn parses_fund_lof_spot_rows_without_rank_column() -> TestResult {
         let data = FundLofSpotRowsParser {
             descriptor: FUND_LOF_SPOT_EM_DESCRIPTOR,
             request_key: "fund_lof_spot_em:page_size=100".to_owned(),
@@ -3461,28 +3478,26 @@ mod tests {
                 free_float_market_cap: Some(1_800_000.0),
                 ..spot_row("160001", "LofB", Some(2.0))
             },
-        ])
-        .unwrap();
+        ])?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 14);
         assert!(data.schema().field_with_name("rank").is_err());
         assert_eq!(
             data.schema()
-                .field_with_name("open")
-                .unwrap()
+                .field_with_name("open")?
                 .metadata()
                 .get("sharers.column.alias.view.akshare")
                 .map(String::as_str),
             Some("开盘价")
         );
-        let symbols = data.first_batch().unwrap().column(0);
-        let symbols = symbols.as_any().downcast_ref::<StringArray>().unwrap();
+        let symbols = string_array(first_batch(&data)?.column(0))?;
         assert_eq!(symbols.value(0), "160001");
+        Ok(())
     }
 
     #[test]
-    fn parses_index_spot_rows_with_endpoint_specific_schema_and_ordering() {
+    fn parses_index_spot_rows_with_endpoint_specific_schema_and_ordering() -> TestResult {
         let rows = vec![
             SpotRow {
                 latest_price: Some(10.0),
@@ -3517,14 +3532,12 @@ mod tests {
             request_key: "stock_zh_index_spot_em:沪深重要指数:page_size=100".to_owned(),
             ordering: SpotOrdering::Wire,
         }
-        .parse_rows(rows)
-        .unwrap();
+        .parse_rows(rows)?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 14);
         assert!(data.schema().field_with_name("pe_ttm").is_err());
-        let symbols = data.first_batch().unwrap().column(1);
-        let symbols = symbols.as_any().downcast_ref::<StringArray>().unwrap();
+        let symbols = string_array(first_batch(&data)?.column(1))?;
         assert_eq!(symbols.value(0), "000001");
         assert_eq!(symbols.value(1), "000002");
 
@@ -3542,18 +3555,14 @@ mod tests {
                 latest_price: Some(12.0),
                 ..spot_row("000002", "IndexB", Some(2.0))
             },
-        ])
-        .unwrap();
-        let sorted_symbols = sorted.first_batch().unwrap().column(1);
-        let sorted_symbols = sorted_symbols
-            .as_any()
-            .downcast_ref::<StringArray>()
-            .unwrap();
+        ])?;
+        let sorted_symbols = string_array(first_batch(&sorted)?.column(1))?;
         assert_eq!(sorted_symbols.value(0), "000002");
+        Ok(())
     }
 
     #[test]
-    fn parses_fund_etf_spot_rows_with_extended_projection() {
+    fn parses_fund_etf_spot_rows_with_extended_projection() -> TestResult {
         let data = FundEtfSpotRowsParser {
             descriptor: FUND_ETF_SPOT_EM_DESCRIPTOR,
             request_key: "fund_etf_spot_em:page_size=100".to_owned(),
@@ -3602,48 +3611,35 @@ mod tests {
                 update_time: Some(1_704_249_600_000 + 8 * 3_600_000),
                 ..spot_row("510500", "ETF B", Some(2.0))
             },
-        ])
-        .unwrap();
+        ])?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 37);
         assert!(data.schema().field_with_name("rank").is_err());
         assert_eq!(
             data.schema()
-                .field_with_name("iopv")
-                .unwrap()
+                .field_with_name("iopv")?
                 .metadata()
                 .get("sharers.column.alias.view.akshare")
                 .map(String::as_str),
             Some("IOPV实时估值")
         );
 
-        let batch = data.first_batch().unwrap();
-        let symbols = batch
-            .column(0)
-            .as_any()
-            .downcast_ref::<StringArray>()
-            .unwrap();
+        let batch = first_batch(&data)?;
+        let symbols = string_array(batch.column(0))?;
         assert_eq!(symbols.value(0), "510500");
         assert_eq!(symbols.value(1), "510300");
 
-        let data_dates = batch
-            .column(35)
-            .as_any()
-            .downcast_ref::<Date32Array>()
-            .unwrap();
+        let data_dates = date32_array(batch.column(35))?;
         assert_eq!(data_dates.value(0), days_from_civil(2024, 1, 3));
 
-        let update_times = batch
-            .column(36)
-            .as_any()
-            .downcast_ref::<TimestampMillisecondArray>()
-            .unwrap();
+        let update_times = timestamp_millis_array(batch.column(36))?;
         assert_eq!(update_times.value(0), 1_704_249_600_000 + 8 * 3_600_000);
+        Ok(())
     }
 
     #[test]
-    fn parses_board_name_rows_with_shared_dedicated_schema() {
+    fn parses_board_name_rows_with_shared_dedicated_schema() -> TestResult {
         let data = BoardRowsParser {
             descriptor: STOCK_BOARD_INDUSTRY_NAME_EM_DESCRIPTOR,
             request_key: "stock_board_industry_name_em:page_size=100".to_owned(),
@@ -3671,15 +3667,13 @@ mod tests {
                 leading_stock_pct_change: Some(6.6),
                 ..spot_row("BK0002", "BoardB", Some(2.0))
             },
-        ])
-        .unwrap();
+        ])?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 12);
         assert_eq!(
             data.schema()
-                .field_with_name("board_name")
-                .unwrap()
+                .field_with_name("board_name")?
                 .metadata()
                 .get("sharers.column.alias.view.akshare")
                 .map(String::as_str),
@@ -3687,50 +3681,30 @@ mod tests {
         );
         assert_eq!(
             data.schema()
-                .field_with_name("rank")
-                .unwrap()
+                .field_with_name("rank")?
                 .metadata()
                 .get("sharers.column.alias.view.akshare")
                 .map(String::as_str),
             Some("排名")
         );
 
-        let batch = data.first_batch().unwrap();
-        let ranks = batch
-            .column(0)
-            .as_any()
-            .downcast_ref::<Int64Array>()
-            .unwrap();
-        let names = batch
-            .column(1)
-            .as_any()
-            .downcast_ref::<StringArray>()
-            .unwrap();
-        let codes = batch
-            .column(2)
-            .as_any()
-            .downcast_ref::<StringArray>()
-            .unwrap();
-        let rising = batch
-            .column(8)
-            .as_any()
-            .downcast_ref::<Int64Array>()
-            .unwrap();
-        let leading = batch
-            .column(10)
-            .as_any()
-            .downcast_ref::<StringArray>()
-            .unwrap();
+        let batch = first_batch(&data)?;
+        let ranks = int64_array(batch.column(0))?;
+        let names = string_array(batch.column(1))?;
+        let codes = string_array(batch.column(2))?;
+        let rising = int64_array(batch.column(8))?;
+        let leading = string_array(batch.column(10))?;
 
         assert_eq!(ranks.value(0), 1);
         assert_eq!(names.value(0), "BoardB");
         assert_eq!(codes.value(0), "BK0002");
         assert_eq!(rising.value(0), 30);
         assert_eq!(leading.value(0), "LeadB");
+        Ok(())
     }
 
     #[test]
-    fn board_name_endpoint_variants_share_schema_and_use_distinct_filters() {
+    fn board_name_endpoint_variants_share_schema_and_use_distinct_filters() -> TestResult {
         assert_eq!(
             StockBoardIndustryNameEm::descriptor().name,
             "stock_board_industry_name_em"
@@ -3752,8 +3726,7 @@ mod tests {
             },
             1,
             100,
-        )
-        .unwrap();
+        )?;
         assert!(
             industry
                 .query
@@ -3775,8 +3748,7 @@ mod tests {
             },
             1,
             100,
-        )
-        .unwrap();
+        )?;
         assert!(
             concept
                 .query
@@ -3787,13 +3759,14 @@ mod tests {
                 .query
                 .contains(&("fid".to_owned(), "f12".to_owned()))
         );
+        Ok(())
     }
 
     #[test]
-    fn index_spot_category_maps_to_akshare_request_specs() {
-        let category = IndexSpotCategory::from_akshare_symbol("中证系列指数").unwrap();
+    fn index_spot_category_maps_to_akshare_request_specs() -> TestResult {
+        let category = IndexSpotCategory::from_akshare_symbol("中证系列指数")?;
         assert_eq!(category, IndexSpotCategory::Csi);
-        let request = clist_request(category.request_spec(), 1, 100).unwrap();
+        let request = clist_request(category.request_spec(), 1, 100)?;
         assert!(
             request
                 .query
@@ -3805,12 +3778,13 @@ mod tests {
                 .contains(&("wbp2u".to_owned(), "|0|0|0|web".to_owned()))
         );
 
-        let main = clist_request(IndexSpotCategory::Main.request_spec(), 1, 100).unwrap();
+        let main = clist_request(IndexSpotCategory::Main.request_spec(), 1, 100)?;
         assert!(
             main.query
                 .contains(&("fs".to_owned(), MAIN_INDEX_SPOT_FS.to_owned()))
         );
         assert!(main.query.contains(&("fid".to_owned(), "".to_owned())));
         assert!(main.query.contains(&("dect".to_owned(), "1".to_owned())));
+        Ok(())
     }
 }

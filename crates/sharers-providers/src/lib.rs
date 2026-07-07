@@ -1,7 +1,5 @@
 //! Provider transport and source payload types.
 
-use std::future::Future;
-
 use bytes::Bytes;
 use sharers_core::{Error, ErrorKind, Request, ResponseMeta, Result, Transport};
 
@@ -86,52 +84,47 @@ impl Default for ReqwestTransport {
 impl Transport for ReqwestTransport {
     type Body = SourcePayload;
 
-    fn send(
-        &self,
-        request: Request,
-    ) -> impl Future<Output = Result<(ResponseMeta, Self::Body)>> + Send
+    async fn send(&self, request: Request) -> Result<(ResponseMeta, Self::Body)>
     where
         Self: Sync,
     {
-        async move {
-            let mut builder = match request.method {
-                sharers_core::HttpMethod::Get => self.client.get(request.url),
-                sharers_core::HttpMethod::Post => self.client.post(request.url),
-            };
+        let mut builder = match request.method {
+            sharers_core::HttpMethod::Get => self.client.get(request.url),
+            sharers_core::HttpMethod::Post => self.client.post(request.url),
+        };
 
-            if !request.query.is_empty() {
-                builder = builder.query(&request.query);
-            }
-
-            for (key, value) in request.headers {
-                builder = builder.header(key, value);
-            }
-
-            if let Some(body) = request.body {
-                builder = builder.body(body);
-            }
-
-            let response = builder
-                .send()
-                .await
-                .map_err(|err| Error::new(ErrorKind::Transport, format!("{err}; debug={err:?}")))?;
-
-            let meta = ResponseMeta {
-                status: Some(response.status().as_u16()),
-                content_type: response
-                    .headers()
-                    .get(reqwest::header::CONTENT_TYPE)
-                    .and_then(|value| value.to_str().ok())
-                    .map(str::to_owned),
-            };
-
-            let body = response
-                .bytes()
-                .await
-                .map_err(|err| Error::new(ErrorKind::Transport, format!("{err}; debug={err:?}")))?;
-
-            Ok((meta.clone(), SourcePayload { body, meta }))
+        if !request.query.is_empty() {
+            builder = builder.query(&request.query);
         }
+
+        for (key, value) in request.headers {
+            builder = builder.header(key, value);
+        }
+
+        if let Some(body) = request.body {
+            builder = builder.body(body);
+        }
+
+        let response = builder
+            .send()
+            .await
+            .map_err(|err| Error::new(ErrorKind::Transport, format!("{err}; debug={err:?}")))?;
+
+        let meta = ResponseMeta {
+            status: Some(response.status().as_u16()),
+            content_type: response
+                .headers()
+                .get(reqwest::header::CONTENT_TYPE)
+                .and_then(|value| value.to_str().ok())
+                .map(str::to_owned),
+        };
+
+        let body = response
+            .bytes()
+            .await
+            .map_err(|err| Error::new(ErrorKind::Transport, format!("{err}; debug={err:?}")))?;
+
+        Ok((meta.clone(), SourcePayload { body, meta }))
     }
 }
 

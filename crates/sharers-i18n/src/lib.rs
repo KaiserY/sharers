@@ -97,6 +97,8 @@ fn lookup_resource(resource: &'static str, key: &str) -> Option<&'static str> {
 mod tests {
     use super::*;
 
+    type TestResult = std::result::Result<(), Box<dyn std::error::Error>>;
+
     #[test]
     fn resolves_builtin_locale_text() {
         let catalog = embedded();
@@ -126,7 +128,7 @@ mod tests {
     }
 
     #[test]
-    fn bundled_resources_use_simple_fluent_message_ids() {
+    fn bundled_resources_use_simple_fluent_message_ids() -> TestResult {
         for resource in [EN_US_SCHEMA, EN_US_ENDPOINT, ZH_CN_SCHEMA, ZH_CN_ENDPOINT] {
             for line in resource.lines() {
                 let line = line.trim();
@@ -134,10 +136,13 @@ mod tests {
                     continue;
                 }
 
-                let (key, _) = line.split_once('=').unwrap();
+                let Some((key, _)) = line.split_once('=') else {
+                    return Err(std::io::Error::other("invalid Fluent line without '='").into());
+                };
                 assert!(is_simple_fluent_message_id(key.trim()));
             }
         }
+        Ok(())
     }
 
     fn is_simple_fluent_message_id(key: &str) -> bool {

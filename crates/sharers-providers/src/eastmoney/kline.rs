@@ -2,7 +2,6 @@
 
 use std::{
     borrow::Cow,
-    future::Future,
     sync::{Arc, OnceLock},
 };
 
@@ -673,20 +672,18 @@ impl Endpoint for StockZhAHist {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            let (_, payload) = transport.send(self.request()?).await?;
-            KlineParser {
-                descriptor: STOCK_ZH_A_HIST_DESCRIPTOR,
-                request_key: self.cache_key(),
-                symbol: &self.symbol,
-            }
-            .parse(&payload)
+        let (_, payload) = transport.send(self.request()?).await?;
+        KlineParser {
+            descriptor: STOCK_ZH_A_HIST_DESCRIPTOR,
+            request_key: self.cache_key(),
+            symbol: &self.symbol,
         }
+        .parse(&payload)
     }
 }
 
@@ -799,21 +796,19 @@ impl Endpoint for StockZhAHistMinEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            let (_, payload) = transport.send(self.request()?).await?;
-            MinuteKlineParser {
-                descriptor: STOCK_ZH_A_HIST_MIN_EM_DESCRIPTOR,
-                request_key: self.cache_key(),
-                start_date: &self.start_date,
-                end_date: &self.end_date,
-            }
-            .parse(&payload)
+        let (_, payload) = transport.send(self.request()?).await?;
+        MinuteKlineParser {
+            descriptor: STOCK_ZH_A_HIST_MIN_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
+            start_date: &self.start_date,
+            end_date: &self.end_date,
         }
+        .parse(&payload)
     }
 }
 
@@ -932,20 +927,18 @@ impl Endpoint for FundEtfHist {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            let (_, payload) = transport.send(self.request()?).await?;
-            KlineParser {
-                descriptor: FUND_ETF_HIST_DESCRIPTOR,
-                request_key: self.cache_key(),
-                symbol: &self.symbol,
-            }
-            .parse(&payload)
+        let (_, payload) = transport.send(self.request()?).await?;
+        KlineParser {
+            descriptor: FUND_ETF_HIST_DESCRIPTOR,
+            request_key: self.cache_key(),
+            symbol: &self.symbol,
         }
+        .parse(&payload)
     }
 }
 
@@ -1033,19 +1026,17 @@ impl Endpoint for StockZhIndexDailyEm {
     type Body = SourcePayload;
     type Output = DataSet;
 
-    fn fetch<T>(&self, transport: &T) -> impl Future<Output = Result<Self::Output>> + Send
+    async fn fetch<T>(&self, transport: &T) -> Result<Self::Output>
     where
         Self: Sync,
         T: Transport<Body = Self::Body> + Send + Sync,
     {
-        async move {
-            let (_, payload) = transport.send(self.request()?).await?;
-            IndexDailyParser {
-                descriptor: STOCK_ZH_INDEX_DAILY_EM_DESCRIPTOR,
-                request_key: self.cache_key(),
-            }
-            .parse(&payload)
+        let (_, payload) = transport.send(self.request()?).await?;
+        IndexDailyParser {
+            descriptor: STOCK_ZH_INDEX_DAILY_EM_DESCRIPTOR,
+            request_key: self.cache_key(),
         }
+        .parse(&payload)
     }
 }
 
@@ -1532,8 +1523,14 @@ mod tests {
 
     use super::*;
 
+    type TestResult<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
+
+    fn missing(message: &'static str) -> Box<dyn std::error::Error> {
+        std::io::Error::other(message).into()
+    }
+
     #[test]
-    fn parses_kline_payload_into_arrow_columns() {
+    fn parses_kline_payload_into_arrow_columns() -> TestResult {
         let payload = SourcePayload {
       body: Bytes::from_static(
         br#"{"data":{"klines":["2024-01-02,9.91,10.20,10.30,9.80,123456,9876543.21,5.01,2.00,0.20,1.10","2024-01-03,10.20,10.00,10.40,9.90,234567,8765432.10,4.90,-1.96,-0.20,1.20"]}}"#,
@@ -1549,12 +1546,11 @@ mod tests {
             request_key: "stock_zh_a_hist:000001:daily:20240101:20240103:none".to_owned(),
             symbol: "000001",
         }
-        .parse(&payload)
-        .unwrap();
+        .parse(&payload)?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 12);
-        let close_field = data.schema().field_with_name("close").unwrap();
+        let close_field = data.schema().field_with_name("close")?;
         assert_eq!(
             close_field
                 .metadata()
@@ -1570,13 +1566,17 @@ mod tests {
                     && aliases.contains("source:eastmoney:f53"))
         );
         assert_eq!(
-            data.descriptor().unwrap().endpoint.name,
+            data.descriptor()
+                .ok_or_else(|| missing("missing dataset descriptor"))?
+                .endpoint
+                .name,
             STOCK_ZH_A_HIST_DESCRIPTOR.name
         );
+        Ok(())
     }
 
     #[test]
-    fn empty_payload_data_yields_empty_batch() {
+    fn empty_payload_data_yields_empty_batch() -> TestResult {
         let payload = SourcePayload {
             body: Bytes::from_static(br#"{"data":null}"#),
             meta: ResponseMeta {
@@ -1590,22 +1590,23 @@ mod tests {
             request_key: "fund_etf_hist_em:510300:daily:19700101:20500101:none".to_owned(),
             symbol: "510300",
         }
-        .parse(&payload)
-        .unwrap();
+        .parse(&payload)?;
 
         assert!(data.is_empty());
+        Ok(())
     }
 
     #[test]
-    fn prefixed_index_symbol_maps_to_eastmoney_secid() {
-        assert_eq!(prefixed_index_secid("csi931151").unwrap(), "2.931151");
-        assert_eq!(prefixed_index_secid("sh000001").unwrap(), "1.000001");
-        assert_eq!(prefixed_index_secid("sz399001").unwrap(), "0.399001");
+    fn prefixed_index_symbol_maps_to_eastmoney_secid() -> TestResult {
+        assert_eq!(prefixed_index_secid("csi931151")?, "2.931151");
+        assert_eq!(prefixed_index_secid("sh000001")?, "1.000001");
+        assert_eq!(prefixed_index_secid("sz399001")?, "0.399001");
         assert!(prefixed_index_secid("000001").is_err());
+        Ok(())
     }
 
     #[test]
-    fn parses_index_daily_payload_into_arrow_columns() {
+    fn parses_index_daily_payload_into_arrow_columns() -> TestResult {
         let payload = SourcePayload {
             body: Bytes::from_static(
                 br#"{"data":{"klines":["2024-01-02,3110.51,3098.64,3115.22,3087.35,123456789,456789012.34,1.20","2024-01-03,3098.64,3102.40,3120.00,3090.00,234567890,567890123.45,1.10"]}}"#,
@@ -1620,29 +1621,31 @@ mod tests {
             descriptor: STOCK_ZH_INDEX_DAILY_EM_DESCRIPTOR,
             request_key: "stock_zh_index_daily_em:csi931151:20240101:20240103".to_owned(),
         }
-        .parse(&payload)
-        .unwrap();
+        .parse(&payload)?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 7);
         assert!(data.schema().field_with_name("symbol").is_err());
         assert_eq!(
-            data.descriptor().unwrap().endpoint.name,
+            data.descriptor()
+                .ok_or_else(|| missing("missing dataset descriptor"))?
+                .endpoint
+                .name,
             STOCK_ZH_INDEX_DAILY_EM_DESCRIPTOR.name
         );
         assert_eq!(
             data.schema()
-                .field_with_name("date")
-                .unwrap()
+                .field_with_name("date")?
                 .metadata()
                 .get("sharers.column.alias.source.eastmoney")
                 .map(String::as_str),
             Some("f51")
         );
+        Ok(())
     }
 
     #[test]
-    fn parses_minute_kline_payload_into_timestamp_columns() {
+    fn parses_minute_kline_payload_into_timestamp_columns() -> TestResult {
         let payload = SourcePayload {
             body: Bytes::from_static(
                 br#"{"data":{"klines":["2024-01-02 09:35:00,9.91,10.20,10.30,9.80,123456,9876543.21,5.01,2.00,0.20,1.10","2024-01-02 09:40:00,10.20,10.00,10.40,9.90,234567,8765432.10,4.90,-1.96,-0.20,1.20","2024-01-02 09:45:00,10.00,10.10,10.30,9.95,345678,7654321.00,3.50,1.00,0.10,1.30"]}}"#,
@@ -1661,39 +1664,33 @@ mod tests {
             start_date: "2024-01-02 09:40:00",
             end_date: "2024-01-02 09:45:00",
         }
-        .parse(&payload)
-        .unwrap();
+        .parse(&payload)?;
 
         assert_eq!(data.num_rows(), 2);
         assert_eq!(data.schema().fields().len(), 11);
         assert_eq!(
-            format!(
-                "{:?}",
-                data.schema().field_with_name("time").unwrap().data_type()
-            ),
+            format!("{:?}", data.schema().field_with_name("time")?.data_type()),
             "Timestamp(Millisecond, None)"
         );
         assert_eq!(
             data.schema()
-                .field_with_name("time")
-                .unwrap()
+                .field_with_name("time")?
                 .metadata()
                 .get("sharers.column.alias.view.akshare")
                 .map(String::as_str),
             Some("时间")
         );
+        Ok(())
     }
 
     #[test]
-    fn fixed_datetime_parser_matches_arrow_epoch_units() {
-        assert_eq!(parse_date32("1970-01-01").unwrap(), 0);
-        assert_eq!(parse_date32("2024-01-02").unwrap(), 19_724);
-        assert_eq!(
-            parse_timestamp_millis("1970-01-02 01:02:03").unwrap(),
-            90_123_000
-        );
+    fn fixed_datetime_parser_matches_arrow_epoch_units() -> TestResult {
+        assert_eq!(parse_date32("1970-01-01")?, 0);
+        assert_eq!(parse_date32("2024-01-02")?, 19_724);
+        assert_eq!(parse_timestamp_millis("1970-01-02 01:02:03")?, 90_123_000);
         assert!(parse_date32("2023-02-29").is_err());
         assert!(parse_timestamp_millis("2024-01-02T09:30:00").is_err());
+        Ok(())
     }
 
     #[test]
